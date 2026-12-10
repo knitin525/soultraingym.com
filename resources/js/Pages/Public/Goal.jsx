@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
+import PageBanner from '../../Components/PageBanner';
 import {
     Apple,
     ArrowLeft,
@@ -24,8 +25,8 @@ export default function Goal({
 
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-blue-700">
-                <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-5">
+            <PageBanner>
+                <div className="space-y-5">
                     <Link
                         href="/#goal-selector"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-300 hover:text-blue-200"
@@ -55,14 +56,14 @@ export default function Goal({
                             </Link>
                             <Link
                                 href={trialUrl}
-                                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[10px] border border-slate-600 text-white hover:bg-slate-800 text-sm sm:text-base font-semibold transition-colors"
+                                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[10px] border border-slate-400/60 bg-slate-950/30 text-white hover:bg-slate-800 text-sm sm:text-base font-semibold transition-colors"
                             >
                                 Book a Free Trial
                             </Link>
                         </div>
                     </div>
                 </div>
-            </section>
+            </PageBanner>
 
             <section className="py-12 md:py-16">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">

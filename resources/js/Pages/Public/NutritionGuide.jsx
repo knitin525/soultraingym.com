@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
+import PageBanner from '../../Components/PageBanner';
 import { Apple, ArrowRight, BookOpen, Info } from 'lucide-react';
 
 export default function NutritionGuide({
@@ -12,8 +13,8 @@ export default function NutritionGuide({
 }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-blue-700">
-                <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-4">
+            <PageBanner>
+                <div className="space-y-4">
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
                         <Apple className="w-3.5 h-3.5" />
                         Nutrition Guide
@@ -21,11 +22,11 @@ export default function NutritionGuide({
                     <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl">
                         {content.nutrition_heading || 'Everyday Nutrition Guide'}
                     </h1>
-                    <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                    <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
                         {content.nutrition_intro || 'Practical, general food ideas using familiar Indian kitchen staples, aligned with WHO India’s Healthy Diet guidance.'}
                     </p>
                 </div>
-            </section>
+            </PageBanner>
 
             <section className="py-12 md:py-16">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-8">

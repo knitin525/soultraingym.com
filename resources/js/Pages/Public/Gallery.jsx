@@ -1,21 +1,22 @@
 import React from 'react';
 import PublicLayout from '../../Layouts/PublicLayout';
+import PageBanner from '../../Components/PageBanner';
 import { ArrowRight, Camera } from 'lucide-react';
 
 export default function Gallery({ content, galleryItems = [], programs = [], navItems = [], seo = {} }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16">
-                <div className="max-w-[1380px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <PageBanner>
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-400">
+                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-300">
                             Gallery &amp; Instagram
                         </span>
                         <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
                             {content.gallery_heading || 'Inside Soul Train'}
                         </h1>
                         {content.gallery_copy && (
-                            <p className="text-base sm:text-lg text-slate-300 mt-3 max-w-2xl">{content.gallery_copy}</p>
+                            <p className="text-base sm:text-lg text-slate-200 mt-3 max-w-2xl">{content.gallery_copy}</p>
                         )}
                     </div>
                     {content.instagram_url && (
@@ -30,7 +31,7 @@ export default function Gallery({ content, galleryItems = [], programs = [], nav
                         </a>
                     )}
                 </div>
-            </section>
+            </PageBanner>
 
             <section className="py-12 md:py-16">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6">

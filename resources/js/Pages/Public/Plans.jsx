@@ -1,24 +1,23 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
+import PageBanner from '../../Components/PageBanner';
 import { CheckCircle2 } from 'lucide-react';
 
 export default function Plans({ content, plans = [], programs = [], navItems = [], seo = {} }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16">
-                <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
-                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-400">
-                        Membership Plans
-                    </span>
-                    <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
-                        {content.memberships_heading || 'Choose your membership'}
-                    </h1>
-                    {content.memberships_intro && (
-                        <p className="text-base sm:text-lg text-slate-300 mt-3 max-w-2xl">{content.memberships_intro}</p>
-                    )}
-                </div>
-            </section>
+            <PageBanner>
+                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-300">
+                    Membership Plans
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
+                    {content.memberships_heading || 'Choose your membership'}
+                </h1>
+                {content.memberships_intro && (
+                    <p className="text-base sm:text-lg text-slate-200 mt-3 max-w-2xl">{content.memberships_intro}</p>
+                )}
+            </PageBanner>
 
             <section className="py-12 md:py-16 bg-slate-100/80">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
@@ -28,7 +27,7 @@ export default function Plans({ content, plans = [], programs = [], navItems = [
                                 key={plan.id}
                                 className={`relative rounded-2xl bg-white p-7 flex flex-col justify-between transition-shadow ${
                                     plan.is_popular
-                                        ? 'border-2 border-red-600 shadow-xl'
+                                        ? 'border-2 border-blue-700 shadow-xl'
                                         : 'border border-slate-200 shadow-sm'
                                 }`}
                             >

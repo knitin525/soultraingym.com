@@ -1,6 +1,7 @@
 import React from 'react';
 import { useForm, usePage } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
+import PageBanner from '../../Components/PageBanner';
 
 export default function Enquire({
     content,
@@ -41,19 +42,17 @@ export default function Enquire({
 
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16">
-                <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
-                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-400">
-                        Membership &amp; Trial Enquiry
-                    </span>
-                    <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
-                        {data.enquiry_type === 'trial' ? 'Book a Free Trial Session' : 'Enquire About Membership'}
-                    </h1>
-                    <p className="text-base sm:text-lg text-slate-300 mt-3 max-w-2xl">
-                        Submit your details below. Our Sector 20, Panchkula team will reach out to confirm your plan or trial visit.
-                    </p>
-                </div>
-            </section>
+            <PageBanner>
+                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-300">
+                    Membership &amp; Trial Enquiry
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
+                    {data.enquiry_type === 'trial' ? 'Book a Free Trial Session' : 'Enquire About Membership'}
+                </h1>
+                <p className="text-base sm:text-lg text-slate-200 mt-3 max-w-2xl">
+                    Submit your details below. Our Sector 20, Panchkula team will reach out to confirm your plan or trial visit.
+                </p>
+            </PageBanner>
 
             <section className="py-12 md:py-16">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6">
@@ -138,7 +137,7 @@ export default function Enquire({
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
                                         required
-                                        placeholder="+91 98..."
+                                        placeholder="+91"
                                         className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-blue-600"
                                     />
                                     {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}

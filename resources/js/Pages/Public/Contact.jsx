@@ -1,24 +1,23 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
+import PageBanner from '../../Components/PageBanner';
 import { ArrowRight, Clock, MapPin, Phone } from 'lucide-react';
 
 export default function Contact({ content, programs = [], navItems = [], seo = {} }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16">
-                <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
-                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-400">
-                        Visit &amp; Contact
-                    </span>
-                    <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
-                        {content.contact_heading || 'Visit the gym in Panchkula'}
-                    </h1>
-                    {content.contact_copy && (
-                        <p className="text-base sm:text-lg text-slate-300 mt-3 max-w-2xl">{content.contact_copy}</p>
-                    )}
-                </div>
-            </section>
+            <PageBanner>
+                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-300">
+                    Visit &amp; Contact
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
+                    {content.contact_heading || 'Visit the gym in Panchkula'}
+                </h1>
+                {content.contact_copy && (
+                    <p className="text-base sm:text-lg text-slate-200 mt-3 max-w-2xl">{content.contact_copy}</p>
+                )}
+            </PageBanner>
 
             <section className="py-12 md:py-16">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">

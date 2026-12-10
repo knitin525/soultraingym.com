@@ -924,7 +924,7 @@ export default function Home({
                                                             value={data.phone}
                                                             onChange={(e) => setData('phone', e.target.value)}
                                                             required
-                                                            placeholder="+91 98..."
+                                                            placeholder="+91"
                                                             className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[15px]"
                                                         />
                                                         {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
