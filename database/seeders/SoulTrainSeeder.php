@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\MembershipPlan;
 use App\Models\Program;
 use App\Models\SiteSetting;
+use App\Support\WebsiteContentDefaults;
 use Illuminate\Database\Seeder;
 
 class SoulTrainSeeder extends Seeder
@@ -13,29 +14,43 @@ class SoulTrainSeeder extends Seeder
     {
         $defaultSections = [
             ['key' => 'hero', 'label' => 'Hero', 'enabled' => true, 'order' => 1],
-            ['key' => 'about', 'label' => 'About', 'enabled' => true, 'order' => 2],
-            ['key' => 'programs', 'label' => 'Facilities & Programs', 'enabled' => true, 'order' => 3],
-            ['key' => 'memberships', 'label' => 'Memberships', 'enabled' => true, 'order' => 4],
-            ['key' => 'trainers', 'label' => 'Trainers', 'enabled' => true, 'order' => 5],
-            ['key' => 'gallery', 'label' => 'Gallery & Instagram', 'enabled' => true, 'order' => 6],
-            ['key' => 'stories', 'label' => 'Member Stories', 'enabled' => true, 'order' => 7],
-            ['key' => 'contact', 'label' => 'Visit & Contact', 'enabled' => true, 'order' => 8],
+            ['key' => 'goals', 'label' => 'What Brings You to the Gym?', 'enabled' => true, 'order' => 2],
+            ['key' => 'about', 'label' => 'About', 'enabled' => true, 'order' => 3],
+            ['key' => 'programs', 'label' => 'Facilities & Programs', 'enabled' => true, 'order' => 4],
+            ['key' => 'memberships', 'label' => 'Memberships', 'enabled' => true, 'order' => 5],
+            ['key' => 'trainers', 'label' => 'Trainers', 'enabled' => true, 'order' => 6],
+            ['key' => 'gallery', 'label' => 'Gallery & Instagram', 'enabled' => true, 'order' => 7],
+            ['key' => 'stories', 'label' => 'Before & After Stories', 'enabled' => true, 'order' => 8],
+            ['key' => 'contact', 'label' => 'Visit & Contact', 'enabled' => true, 'order' => 9],
         ];
 
         $aboutHighlights = [
-            ['label' => 'Facility Size', 'value' => '12,000+ sq. ft. Rooftop'],
-            ['label' => 'Schedule', 'value' => 'Open 7 Days a Week'],
+            [
+                'label' => 'Open Rooftop Training',
+                'value' => '12,000+ sq. ft. Rooftop',
+                'description' => 'Experience fitness under the open sky on our spacious Sector 20 rooftop turf and conditioning floor.',
+            ],
+            [
+                'label' => 'Modern Equipment & Studios',
+                'value' => 'Strength, Dance & Combat',
+                'description' => 'Well-maintained strength machines, free weights, cardio zone, group fitness studio and spa recovery.',
+            ],
+            [
+                'label' => 'All Age Groups Welcome',
+                'value' => 'Open 7 Days a Week',
+                'description' => 'Supportive coaching for beginners, regular lifters, dance batches and 40+ group fitness sessions.',
+            ],
         ];
 
         SiteSetting::setMany([
-            // Branding & Appearance (matching public design reference)
+            // Branding & Appearance (original blue logo, deep navy headings, amber action buttons)
             'gym_name' => 'The Soul Train Gym & Spa',
-            'tagline' => 'Rooftop training in Sector 20, Panchkula',
+            'tagline' => 'Train under the open sky in Panchkula',
             'logo_path' => '/media/soul-train-logo.png',
             'favicon_path' => '/media/soul-train-favicon.png',
-            'primary_color' => '#dc2626',
+            'primary_color' => '#f59e0b',
             'secondary_color' => '#0f172a',
-            'accent_color' => '#f59e0b',
+            'accent_color' => '#1e3a8a',
             'bg_color' => '#f8fafc',
             'heading_color' => '#0f172a',
             'text_color' => '#334155',
@@ -48,18 +63,36 @@ class SoulTrainSeeder extends Seeder
 
         SiteSetting::setMany([
             // Hero
-            'hero_brand_label' => 'The Soul Train Gym & Spa',
-            'hero_headline' => 'Rooftop training in Sector 20, Panchkula',
-            'hero_subheadline' => 'Take your workout onto our 12,000+ sq. ft. rooftop. Lift weights, join a group session or try a dance or combat class. The gym is open seven days a week.',
-            'hero_primary_cta' => 'Enquire About Membership',
+            'hero_brand_label' => 'The Soul Train Gym & Spa · Sector 20, Panchkula',
+            'hero_headline' => 'Train under the open sky in Panchkula',
+            'hero_subheadline' => 'Take your workout onto our 12,000+ sq. ft. rooftop. Lift weights, join a group session or try a dance or combat class. Open seven days a week.',
+            'hero_primary_cta' => 'Find My Program',
             'hero_secondary_cta' => 'Explore Plans',
-            'hero_image_path' => '/media/hero-gym.jpg',
+            'hero_image_path' => '/media/soultrain/rooftop-circuit.jpg',
+            'hero_image_approved' => '1',
 
-            // About
+            // Goal Selector & Dedicated Pages
+            'goals_heading' => 'What brings you to the gym?',
+            'goals_intro' => 'Pick the goal that matches your week to see relevant Soul Train sessions and what to expect on your first visit.',
+            'goals_data' => json_encode(WebsiteContentDefaults::goalPages()),
+
+            // Nutrition Guide
+            'nutrition_heading' => 'Everyday Nutrition Guide',
+            'nutrition_intro' => 'Practical, general food ideas using familiar Indian kitchen staples, aligned with WHO India’s Healthy Diet guidance.',
+            'nutrition_source_note' => 'General guidance adapted from World Health Organization (WHO) India Healthy Diet recommendations. For personal medical or clinical nutrition advice, please consult a qualified doctor or registered dietitian.',
+            'nutrition_articles' => json_encode(WebsiteContentDefaults::nutritionArticles()),
+
+            // About & Founder Message
             'about_heading' => 'A closer look at Soul Train',
             'about_body' => 'Our Panchkula gym brings strength training, cardio, dance and combat programs into one space. Train on the open rooftop, use the gym equipment or join a class that fits the way you like to move.',
-            'about_image_path' => '/media/about-gym.jpg',
+            'about_image_path' => '/media/soultrain/rooftop-tire.jpg',
+            'about_image_approved' => '1',
             'about_highlights' => json_encode($aboutHighlights),
+            'founder_badge' => 'Founder Message',
+            'founder_name' => 'Rakhi Sharma',
+            'founder_title' => 'Athlete & Asia Masters Athletics Championships Medalist',
+            'founder_message' => "The Soul Train Gym & Spa is a fitness destination where we build strength, confidence, and consistency.\n\nInspired by my journey as an athlete and a medalist at the Asia Masters Athletics Championships, we have created an encouraging environment where every individual can train, grow, and reach their goals.",
+            'founder_image_path' => '/media/soultrain/founder-rakhi-portrait.jpg',
 
             // Facilities & Programs
             'programs_heading' => 'Find your way to train',
@@ -73,8 +106,8 @@ class SoulTrainSeeder extends Seeder
             // Trainers & Stories
             'trainers_heading' => 'Meet our trainers',
             'trainers_intro' => 'Certified coaches supporting strength, group classes, dance and combat training.',
-            'stories_heading' => 'Member stories',
-            'stories_intro' => 'Experiences shared by members training at The Soul Train Gym & Spa.',
+            'stories_heading' => 'Before & After Member Stories',
+            'stories_intro' => 'Genuine member progress shared with recorded member consent and admin approval.',
 
             // Gallery & Instagram
             'gallery_heading' => 'Inside Soul Train',
@@ -88,12 +121,12 @@ class SoulTrainSeeder extends Seeder
             'contact_location' => 'Sector 20, Panchkula',
             'contact_phone' => '+91 97799 72899',
             'contact_availability' => 'Open seven days a week',
-            'contact_address' => '',
+            'contact_address' => 'SCO 1, 2, 3 & 4, near Agro Mall, Sector 20, Panchkula, Haryana 134117',
             'contact_email' => '',
             'contact_whatsapp' => '',
-            'contact_timings' => '',
+            'contact_timings' => 'Mon–Sat: 5:30 AM – 10:00 PM · Sun: 8:00 AM – 2:00 PM',
             'google_maps_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3431.6404527225977!2d76.85465687557799!3d30.672251574613597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390f951a9accf3bf%3A0x2605fbd2f259512c!2sThe%20Soul%20Train%20Gym%20%26%20Spa!5e0!3m2!1sen!2sin!4v1774040653656!5m2!1sen!2sin',
-            'google_maps_directions_url' => 'https://www.google.com/maps/search/?api=1&query=The+Soul+Train+Gym+%26+Spa+Sector+20+Panchkula',
+            'google_maps_directions_url' => 'https://www.google.com/maps/place/The+Soul+Train+Gym+%26+Spa/@30.6722516,76.8572318,17z/data=!3m1!4b1!4m6!3m5!1s0x390f951a9accf3bf:0x2605fbd2f259512c!8m2!3d30.6722516!4d76.8572318!16s%2Fg%2F11t6n80jmf',
 
             // Footer
             'footer_about' => 'Rooftop training, strength & cardio, group fitness, dance, combat programs and spa wellness in Sector 20, Panchkula.',
@@ -187,6 +220,7 @@ class SoulTrainSeeder extends Seeder
                 'summary' => 'Build a routine around weight training, cardio and functional conditioning.',
                 'schedule_note' => 'Open 7 days a week',
                 'icon' => 'dumbbell',
+                'image_path' => '/media/soultrain/kettlebell-turf.jpg',
                 'is_published' => true,
                 'sort_order' => 1,
             ],
@@ -197,6 +231,7 @@ class SoulTrainSeeder extends Seeder
                 'summary' => 'Explore yoga, aerobics, group workouts and fitness sessions for adults aged 40 and above.',
                 'schedule_note' => 'Morning & evening batches',
                 'icon' => 'users',
+                'image_path' => '/media/soultrain/group-studio.jpg',
                 'is_published' => true,
                 'sort_order' => 2,
             ],
@@ -207,6 +242,7 @@ class SoulTrainSeeder extends Seeder
                 'summary' => 'Join Zumba, Bhangra or Bollywood dance classes.',
                 'schedule_note' => 'Morning & evening batches',
                 'icon' => 'music',
+                'image_path' => '/media/soultrain/group-dance-happyhour.jpg',
                 'is_published' => true,
                 'sort_order' => 3,
             ],
@@ -217,6 +253,7 @@ class SoulTrainSeeder extends Seeder
                 'summary' => 'Explore boxing, kickboxing, taekwondo, wushu, grappling, wrestling and self-defence.',
                 'schedule_note' => 'Guided combat sessions',
                 'icon' => 'shield',
+                'image_path' => '/media/soultrain/combat-mma.jpg',
                 'is_published' => true,
                 'sort_order' => 4,
             ],
@@ -227,6 +264,7 @@ class SoulTrainSeeder extends Seeder
                 'summary' => 'Ask the team about dietary guidance and the nutrition support included in your membership.',
                 'schedule_note' => 'Included with memberships',
                 'icon' => 'apple',
+                'image_path' => '/media/soultrain/founder-group-class.jpg',
                 'is_published' => true,
                 'sort_order' => 5,
             ],

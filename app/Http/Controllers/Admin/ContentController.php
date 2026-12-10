@@ -8,9 +8,11 @@ use App\Models\MemberStory;
 use App\Models\Program;
 use App\Models\SiteSetting;
 use App\Models\Trainer;
+use App\Support\WebsiteContentDefaults;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -23,6 +25,8 @@ class ContentController extends Controller
         return Inertia::render('Admin/Content', [
             'settings' => $settings,
             'aboutHighlights' => json_decode($settings['about_highlights'] ?? '[]', true) ?: [],
+            'goalPages' => WebsiteContentDefaults::mergeGoalPages($settings['goals_data'] ?? null),
+            'nutritionArticles' => WebsiteContentDefaults::mergeNutritionArticles($settings['nutrition_articles'] ?? null),
             'programs' => Program::query()->orderBy('sort_order')->orderBy('id')->get(),
             'trainers' => Trainer::query()->orderBy('sort_order')->orderBy('id')->get(),
             'galleryItems' => GalleryItem::query()->orderBy('sort_order')->orderBy('id')->get(),
@@ -40,12 +44,22 @@ class ContentController extends Controller
             'hero_secondary_cta' => ['required', 'string', 'max:80'],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'remove_hero_image' => ['nullable', 'boolean'],
+            'hero_image_approved' => ['nullable', 'boolean'],
 
             'about_heading' => ['required', 'string', 'max:160'],
             'about_body' => ['required', 'string', 'max:1200'],
             'about_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'remove_about_image' => ['nullable', 'boolean'],
+            'about_image_approved' => ['nullable', 'boolean'],
             'about_highlights' => ['nullable', 'array'],
+            'founder_badge' => ['nullable', 'string', 'max:80'],
+            'founder_name' => ['nullable', 'string', 'max:120'],
+            'founder_title' => ['nullable', 'string', 'max:200'],
+            'founder_message' => ['nullable', 'string', 'max:1500'],
+            'founder_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+
+            'goals_heading' => ['nullable', 'string', 'max:160'],
+            'goals_intro' => ['nullable', 'string', 'max:500'],
 
             'programs_heading' => ['required', 'string', 'max:160'],
             'programs_intro' => ['nullable', 'string', 'max:500'],
@@ -76,10 +90,23 @@ class ContentController extends Controller
             'footer_copyright' => ['nullable', 'string', 'max:200'],
         ]);
 
-        $pairs = collect($validated)->except(['hero_image', 'about_image', 'remove_hero_image', 'remove_about_image', 'about_highlights'])->toArray();
+        $pairs = collect($validated)->except([
+            'hero_image',
+            'about_image',
+            'founder_image',
+            'remove_hero_image',
+            'remove_about_image',
+            'hero_image_approved',
+            'about_image_approved',
+            'about_highlights',
+        ])->toArray();
+
+        $pairs['hero_image_approved'] = $request->boolean('hero_image_approved') ? '1' : '0';
+        $pairs['about_image_approved'] = $request->boolean('about_image_approved') ? '1' : '0';
 
         if ($request->boolean('remove_hero_image')) {
             $pairs['hero_image_path'] = '';
+            $pairs['hero_image_approved'] = '0';
         } elseif ($request->hasFile('hero_image')) {
             $path = $request->file('hero_image')->store('uploads/hero', 'public');
             $pairs['hero_image_path'] = '/storage/' . $path;
@@ -87,9 +114,15 @@ class ContentController extends Controller
 
         if ($request->boolean('remove_about_image')) {
             $pairs['about_image_path'] = '';
+            $pairs['about_image_approved'] = '0';
         } elseif ($request->hasFile('about_image')) {
             $path = $request->file('about_image')->store('uploads/hero', 'public');
             $pairs['about_image_path'] = '/storage/' . $path;
+        }
+
+        if ($request->hasFile('founder_image')) {
+            $path = $request->file('founder_image')->store('uploads/hero', 'public');
+            $pairs['founder_image_path'] = '/storage/' . $path;
         }
 
         if (isset($validated['about_highlights'])) {
@@ -101,6 +134,84 @@ class ContentController extends Controller
         return back()->with('success', 'Website content saved.');
     }
 
+    public function updateGoals(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'goals_heading' => ['required', 'string', 'max:160'],
+            'goals_intro' => ['nullable', 'string', 'max:500'],
+            'goals' => ['required', 'array', 'min:1'],
+            'goals.*.slug' => ['required', 'string', 'max:80'],
+            'goals.*.title' => ['required', 'string', 'max:120'],
+            'goals.*.short_label' => ['required', 'string', 'max:80'],
+            'goals.*.card_summary' => ['required', 'string', 'max:280'],
+            'goals.*.opening' => ['required', 'string', 'max:600'],
+            'goals.*.activities' => ['nullable', 'array'],
+            'goals.*.activities.*' => ['nullable', 'string', 'max:350'],
+            'goals.*.expectations' => ['nullable', 'array'],
+            'goals.*.expectations.*' => ['nullable', 'string', 'max:350'],
+            'goals.*.questions' => ['nullable', 'array'],
+            'goals.*.questions.*' => ['nullable', 'string', 'max:350'],
+            'goals.*.cta_label' => ['required', 'string', 'max:80'],
+            'goals.*.show_nutrition_link' => ['nullable', 'boolean'],
+        ]);
+
+        $cleanGoals = collect($validated['goals'])->map(function ($g) {
+            return [
+                'slug' => $g['slug'],
+                'title' => trim($g['title']),
+                'short_label' => trim($g['short_label']),
+                'card_summary' => trim($g['card_summary']),
+                'opening' => trim($g['opening']),
+                'activities' => array_values(array_filter(array_map('trim', $g['activities'] ?? []))),
+                'expectations' => array_values(array_filter(array_map('trim', $g['expectations'] ?? []))),
+                'questions' => array_values(array_filter(array_map('trim', $g['questions'] ?? []))),
+                'cta_label' => trim($g['cta_label']),
+                'show_nutrition_link' => (bool) ($g['show_nutrition_link'] ?? false),
+            ];
+        })->values()->all();
+
+        SiteSetting::setMany([
+            'goals_heading' => $validated['goals_heading'],
+            'goals_intro' => $validated['goals_intro'] ?? '',
+            'goals_data' => json_encode($cleanGoals),
+        ], 'content');
+
+        return back()->with('success', 'Goal pages updated.');
+    }
+
+    public function updateNutrition(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'nutrition_heading' => ['required', 'string', 'max:160'],
+            'nutrition_intro' => ['nullable', 'string', 'max:500'],
+            'nutrition_source_note' => ['nullable', 'string', 'max:600'],
+            'articles' => ['required', 'array', 'min:1'],
+            'articles.*.slug' => ['required', 'string', 'max:100'],
+            'articles.*.title' => ['required', 'string', 'max:180'],
+            'articles.*.summary' => ['required', 'string', 'max:400'],
+            'articles.*.paragraphs' => ['required', 'array', 'min:1'],
+            'articles.*.paragraphs.*' => ['nullable', 'string', 'max:1200'],
+        ]);
+
+        $cleanArticles = collect($validated['articles'])->map(function ($a) {
+            return [
+                'slug' => $a['slug'],
+                'title' => trim($a['title']),
+                'summary' => trim($a['summary']),
+                'paragraphs' => array_values(array_filter(array_map('trim', $a['paragraphs'] ?? []))),
+            ];
+        })->values()->all();
+
+        SiteSetting::setMany([
+            'nutrition_heading' => $validated['nutrition_heading'],
+            'nutrition_intro' => $validated['nutrition_intro'] ?? '',
+            'nutrition_source_note' => $validated['nutrition_source_note'] ?? '',
+            'nutrition_articles' => json_encode($cleanArticles),
+        ], 'content');
+
+        return back()->with('success', 'Nutrition Guide updated.');
+    }
+
     public function storeProgram(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -109,9 +220,14 @@ class ContentController extends Controller
             'summary' => ['required', 'string', 'max:500'],
             'schedule_note' => ['nullable', 'string', 'max:180'],
             'icon' => ['nullable', 'string', 'max:60'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'is_published' => ['boolean'],
             'sort_order' => ['integer', 'min:0'],
         ]);
+
+        $imagePath = $request->hasFile('image')
+            ? '/storage/' . $request->file('image')->store('uploads/programs', 'public')
+            : null;
 
         Program::query()->create([
             'name' => $validated['name'],
@@ -120,6 +236,7 @@ class ContentController extends Controller
             'summary' => $validated['summary'],
             'schedule_note' => $validated['schedule_note'] ?? null,
             'icon' => $validated['icon'] ?: 'dumbbell',
+            'image_path' => $imagePath,
             'is_published' => (bool) ($validated['is_published'] ?? true),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
         ]);
@@ -135,11 +252,20 @@ class ContentController extends Controller
             'summary' => ['required', 'string', 'max:500'],
             'schedule_note' => ['nullable', 'string', 'max:180'],
             'icon' => ['nullable', 'string', 'max:60'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'remove_image' => ['nullable', 'boolean'],
             'is_published' => ['boolean'],
             'sort_order' => ['integer', 'min:0'],
         ]);
 
-        $program->update($validated);
+        $data = collect($validated)->except(['image', 'remove_image'])->toArray();
+        if ($request->boolean('remove_image')) {
+            $data['image_path'] = null;
+        } elseif ($request->hasFile('image')) {
+            $data['image_path'] = '/storage/' . $request->file('image')->store('uploads/programs', 'public');
+        }
+
+        $program->update($data);
         return back()->with('success', 'Program updated.');
     }
 
@@ -263,31 +389,17 @@ class ContentController extends Controller
 
     public function storeStory(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'member_name' => ['required', 'string', 'max:120'],
-            'since_label' => ['nullable', 'string', 'max:80'],
-            'quote' => ['required', 'string', 'max:800'],
-            'rating' => ['integer', 'min:1', 'max:5'],
-            'is_published' => ['boolean'],
-            'sort_order' => ['integer', 'min:0'],
-        ]);
+        $data = $this->validateAndPrepareStory($request);
+        MemberStory::query()->create($data);
 
-        MemberStory::query()->create($validated);
-        return back()->with('success', 'Member story added.');
+        return back()->with('success', 'Member story saved.');
     }
 
     public function updateStory(Request $request, MemberStory $story): RedirectResponse
     {
-        $validated = $request->validate([
-            'member_name' => ['required', 'string', 'max:120'],
-            'since_label' => ['nullable', 'string', 'max:80'],
-            'quote' => ['required', 'string', 'max:800'],
-            'rating' => ['integer', 'min:1', 'max:5'],
-            'is_published' => ['boolean'],
-            'sort_order' => ['integer', 'min:0'],
-        ]);
+        $data = $this->validateAndPrepareStory($request, $story);
+        $story->update($data);
 
-        $story->update($validated);
         return back()->with('success', 'Member story updated.');
     }
 
@@ -295,5 +407,66 @@ class ContentController extends Controller
     {
         $story->delete();
         return back()->with('success', 'Member story deleted.');
+    }
+
+    private function validateAndPrepareStory(Request $request, ?MemberStory $existing = null): array
+    {
+        $validated = $request->validate([
+            'member_name' => ['required', 'string', 'max:120'],
+            'since_label' => ['nullable', 'string', 'max:80'],
+            'before_date' => ['nullable', 'date'],
+            'after_date' => ['nullable', 'date', 'after_or_equal:before_date'],
+            'milestone' => ['nullable', 'string', 'max:160'],
+            'quote' => ['required', 'string', 'max:800'],
+            'rating' => ['nullable', 'integer', 'min:1', 'max:5'],
+            'before_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'after_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'remove_before_image' => ['nullable', 'boolean'],
+            'remove_after_image' => ['nullable', 'boolean'],
+            'consent_recorded' => ['nullable', 'boolean'],
+            'consent_note' => ['nullable', 'string', 'max:255'],
+            'is_approved' => ['nullable', 'boolean'],
+            'is_published' => ['nullable', 'boolean'],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $consentRecorded = $request->boolean('consent_recorded');
+        $isApproved = $request->boolean('is_approved');
+        $isPublished = $request->boolean('is_published');
+
+        if ($isPublished && (!$consentRecorded || !$isApproved)) {
+            throw ValidationException::withMessages([
+                'is_published' => 'Recorded member consent and admin approval are both required before publishing a story.',
+            ]);
+        }
+
+        $data = [
+            'member_name' => $validated['member_name'],
+            'since_label' => $validated['since_label'] ?? null,
+            'before_date' => $validated['before_date'] ?? null,
+            'after_date' => $validated['after_date'] ?? null,
+            'milestone' => $validated['milestone'] ?? null,
+            'quote' => $validated['quote'],
+            'rating' => (int) ($validated['rating'] ?? ($existing?->rating ?? 5)),
+            'consent_recorded' => $consentRecorded,
+            'consent_note' => $validated['consent_note'] ?? null,
+            'is_approved' => $isApproved,
+            'is_published' => $isPublished,
+            'sort_order' => (int) ($validated['sort_order'] ?? ($existing?->sort_order ?? 0)),
+        ];
+
+        if ($request->boolean('remove_before_image')) {
+            $data['before_image_path'] = null;
+        } elseif ($request->hasFile('before_image')) {
+            $data['before_image_path'] = '/storage/' . $request->file('before_image')->store('uploads/stories', 'public');
+        }
+
+        if ($request->boolean('remove_after_image')) {
+            $data['after_image_path'] = null;
+        } elseif ($request->hasFile('after_image')) {
+            $data['after_image_path'] = '/storage/' . $request->file('after_image')->store('uploads/stories', 'public');
+        }
+
+        return $data;
     }
 }

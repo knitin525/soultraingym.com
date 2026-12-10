@@ -23,7 +23,7 @@ export default function Gallery({ content, galleryItems = [], programs = [], nav
                             href={content.instagram_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shrink-0 transition-colors"
+                            className="btn-gym-primary inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold shrink-0"
                         >
                             <Camera className="w-4 h-4" />
                             {content.gallery_instagram_cta || 'View @thesoultraingym on Instagram'}

@@ -20,6 +20,7 @@ class EnquiryController extends Controller
             'email' => ['nullable', 'email', 'max:160'],
             'membership_plan_id' => ['nullable', 'integer', 'exists:membership_plans,id'],
             'program_interest' => ['nullable', 'string', 'max:120'],
+            'goal' => ['nullable', 'string', 'max:120'],
             'preferred_date' => ['nullable', 'date'],
             'message' => ['nullable', 'string', 'max:1500'],
         ], [
@@ -37,6 +38,7 @@ class EnquiryController extends Controller
             'email' => $validated['email'] ?? null,
             'membership_plan_id' => $validated['membership_plan_id'] ?? null,
             'program_interest' => $validated['program_interest'] ?? null,
+            'goal' => !empty($validated['goal']) ? trim($validated['goal']) : null,
             'preferred_date' => $validated['preferred_date'] ?? null,
             'message' => $validated['message'] ?? null,
             'status' => $status,
@@ -51,6 +53,7 @@ class EnquiryController extends Controller
                     . "Name: {$enquiry->name}\n"
                     . "Phone: {$enquiry->phone}\n"
                     . "Email: " . ($enquiry->email ?: 'N/A') . "\n"
+                    . "Goal: " . ($enquiry->goal ?: 'N/A') . "\n"
                     . "Plan: {$planName}\n"
                     . "Program: " . ($enquiry->program_interest ?: 'N/A') . "\n"
                     . "Message: " . ($enquiry->message ?: 'N/A');

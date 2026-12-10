@@ -6,9 +6,11 @@ export default function Enquire({
     content,
     plans = [],
     programs = [],
+    goalPages = [],
     navItems = [],
     seo = {},
     selectedPlanId = '',
+    selectedGoal = '',
     initialType = 'membership',
 }) {
     const { flash } = usePage().props;
@@ -20,6 +22,7 @@ export default function Enquire({
         email: '',
         membership_plan_id: selectedPlanId ? String(selectedPlanId) : '',
         program_interest: '',
+        goal: selectedGoal || '',
         preferred_date: '',
         message: '',
     });
@@ -55,6 +58,14 @@ export default function Enquire({
             <section className="py-12 md:py-16">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6">
                     <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-10 shadow-sm">
+                        {data.goal && (
+                            <div className="mb-4 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-slate-900 flex items-center justify-between gap-2">
+                                <span>
+                                    Selected Goal: <strong>{data.goal}</strong>
+                                </span>
+                            </div>
+                        )}
+
                         {selectedPlan && data.enquiry_type === 'membership' && (
                             <div className="mb-6 rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-sm text-slate-900 flex items-center justify-between gap-2">
                                 <span>
@@ -208,6 +219,26 @@ export default function Enquire({
                                         </select>
                                     </div>
                                 )}
+                            </div>
+
+                            <div>
+                                <label htmlFor="enq-goal" className="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    What brings you to the gym? (Goal)
+                                </label>
+                                <select
+                                    id="enq-goal"
+                                    value={data.goal}
+                                    onChange={(e) => setData('goal', e.target.value)}
+                                    className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[15px] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-blue-600"
+                                >
+                                    <option value="">Select a fitness goal (optional)</option>
+                                    {goalPages.map((g) => (
+                                        <option key={g.slug} value={g.title}>
+                                            {g.title}
+                                        </option>
+                                    ))}
+                                </select>
+                                {errors.goal && <p className="text-xs text-red-600 mt-1">{errors.goal}</p>}
                             </div>
 
                             <div>

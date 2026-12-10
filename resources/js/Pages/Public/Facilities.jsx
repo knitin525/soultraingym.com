@@ -37,23 +37,44 @@ export default function Facilities({ content, programs = [], navItems = [], seo 
                             return (
                                 <div
                                     key={prog.id}
-                                    className="relative rounded-2xl bg-white border border-slate-200/90 p-7 shadow-sm flex flex-col justify-between"
+                                    className="relative rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-sm flex flex-col justify-between"
                                 >
-                                    <span className="absolute top-4 right-5 text-2xl font-extrabold text-slate-200/80 select-none">
-                                        {String(idx + 1).padStart(2, '0')}
-                                    </span>
-                                    <div>
-                                        <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center mb-4">
-                                            <Icon className="w-6 h-6" />
-                                        </div>
-                                        <h2 className="gym-heading text-xl font-bold mb-2">{prog.name}</h2>
-                                        <p className="text-[15px] text-slate-600 leading-relaxed">{prog.summary}</p>
-                                    </div>
-                                    {prog.schedule_note && (
-                                        <div className="mt-4 pt-3 border-t border-slate-100 text-sm font-semibold text-slate-500">
-                                            {prog.schedule_note}
+                                    {prog.image_path && (
+                                        <div className="relative h-48 w-full bg-slate-900 overflow-hidden">
+                                            <img
+                                                src={prog.image_path}
+                                                alt={prog.name}
+                                                className="w-full h-full object-cover"
+                                            />
+                                            <span className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-[#0f172a]/90 text-amber-400 flex items-center justify-center shadow">
+                                                <Icon className="w-4 h-4" />
+                                            </span>
+                                            <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-white/90 text-slate-900 text-xs font-extrabold">
+                                                {String(idx + 1).padStart(2, '0')}
+                                            </span>
                                         </div>
                                     )}
+                                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            {!prog.image_path && (
+                                                <div className="flex items-center justify-between mb-4">
+                                                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center">
+                                                        <Icon className="w-6 h-6" />
+                                                    </div>
+                                                    <span className="text-2xl font-extrabold text-slate-200/80 select-none">
+                                                        {String(idx + 1).padStart(2, '0')}
+                                                    </span>
+                                                </div>
+                                            )}
+                                            <h2 className="gym-heading text-xl font-bold mb-2">{prog.name}</h2>
+                                            <p className="text-[15px] text-slate-600 leading-relaxed">{prog.summary}</p>
+                                        </div>
+                                        {prog.schedule_note && (
+                                            <div className="mt-4 pt-3 border-t border-slate-100 text-sm font-semibold text-slate-500">
+                                                {prog.schedule_note}
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             );
                         })}

@@ -155,6 +155,14 @@ class MemberController extends Controller
 
         $member->update($validated);
 
+        if ($member->user) {
+            $userUpdates = ['phone' => $validated['phone']];
+            if ($member->user->role === 'member') {
+                $userUpdates['name'] = $validated['full_name'];
+            }
+            $member->user->update($userUpdates);
+        }
+
         return back()->with('success', 'Member profile updated.');
     }
 
@@ -199,19 +207,41 @@ class MemberController extends Controller
             'password' => ['required', 'string', 'min:8'],
         ]);
 
+        $email = mb_strtolower(trim($validated['email']));
+
         $existingUser = User::query()
-            ->where('email', $validated['email'])
+            ->with('member')
+            ->whereRaw('LOWER(email) = ?', [$email])
             ->when($member->user_id, fn ($q) => $q->where('id', '!=', $member->user_id))
             ->first();
 
         if ($existingUser) {
-            return back()->withErrors(['email' => 'This email is already assigned to another user account.']);
+            if ($existingUser->member && $existingUser->member->id !== $member->id) {
+                return back()->withErrors(['email' => 'This email is already assigned to another member account.']);
+            }
+
+            if (in_array($existingUser->role, ['admin', 'staff'], true) && $existingUser->id !== Auth::id()) {
+                return back()->withErrors(['email' => 'This email belongs to another staff/admin account.']);
+            }
+
+            $existingUser->update([
+                'phone' => $existingUser->phone ?: $member->phone,
+                'password' => Hash::make($validated['password']),
+                'is_active' => true,
+            ]);
+
+            $member->update([
+                'user_id' => $existingUser->id,
+                'email' => $member->email ?: $email,
+            ]);
+
+            return back()->with('success', 'Member portal login credentials saved.');
         }
 
         if ($member->user) {
             $member->user->update([
                 'name' => $member->full_name,
-                'email' => $validated['email'],
+                'email' => $email,
                 'phone' => $member->phone,
                 'password' => Hash::make($validated['password']),
                 'is_active' => true,
@@ -219,7 +249,7 @@ class MemberController extends Controller
         } else {
             $user = User::query()->create([
                 'name' => $member->full_name,
-                'email' => $validated['email'],
+                'email' => $email,
                 'phone' => $member->phone,
                 'role' => 'member',
                 'is_active' => true,
@@ -227,7 +257,7 @@ class MemberController extends Controller
             ]);
             $member->update([
                 'user_id' => $user->id,
-                'email' => $member->email ?: $validated['email'],
+                'email' => $member->email ?: $email,
             ]);
         }
 

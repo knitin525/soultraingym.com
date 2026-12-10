@@ -32,10 +32,20 @@ class AuthController extends Controller
         ]);
 
         $login = trim($validated['login']);
+        $loginLower = mb_strtolower($login);
+
         $user = User::query()
-            ->where('role', 'member')
-            ->where(function ($q) use ($login) {
-                $q->where('email', $login)->orWhere('phone', $login);
+            ->where('is_active', true)
+            ->where(function ($q) {
+                $q->where('role', 'member')->orWhereHas('member');
+            })
+            ->where(function ($q) use ($login, $loginLower) {
+                $q->whereRaw('LOWER(email) = ?', [$loginLower])
+                    ->orWhere('phone', $login)
+                    ->orWhereHas('member', function ($mq) use ($login, $loginLower) {
+                        $mq->where('phone', $login)
+                            ->orWhereRaw('LOWER(email) = ?', [$loginLower]);
+                    });
             })
             ->first();
 

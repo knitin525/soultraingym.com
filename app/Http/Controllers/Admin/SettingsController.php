@@ -63,19 +63,20 @@ class SettingsController extends Controller
     {
         $defaultSections = [
             ['key' => 'hero', 'label' => 'Hero', 'enabled' => true, 'order' => 1],
-            ['key' => 'about', 'label' => 'About', 'enabled' => true, 'order' => 2],
-            ['key' => 'programs', 'label' => 'Facilities & Programs', 'enabled' => true, 'order' => 3],
-            ['key' => 'memberships', 'label' => 'Memberships', 'enabled' => true, 'order' => 4],
-            ['key' => 'trainers', 'label' => 'Trainers', 'enabled' => true, 'order' => 5],
-            ['key' => 'gallery', 'label' => 'Gallery & Instagram', 'enabled' => true, 'order' => 6],
-            ['key' => 'stories', 'label' => 'Member Stories', 'enabled' => true, 'order' => 7],
-            ['key' => 'contact', 'label' => 'Visit & Contact', 'enabled' => true, 'order' => 8],
+            ['key' => 'goals', 'label' => 'What Brings You to the Gym?', 'enabled' => true, 'order' => 2],
+            ['key' => 'about', 'label' => 'About', 'enabled' => true, 'order' => 3],
+            ['key' => 'programs', 'label' => 'Facilities & Programs', 'enabled' => true, 'order' => 4],
+            ['key' => 'memberships', 'label' => 'Memberships', 'enabled' => true, 'order' => 5],
+            ['key' => 'trainers', 'label' => 'Trainers', 'enabled' => true, 'order' => 6],
+            ['key' => 'gallery', 'label' => 'Gallery & Instagram', 'enabled' => true, 'order' => 7],
+            ['key' => 'stories', 'label' => 'Before & After Stories', 'enabled' => true, 'order' => 8],
+            ['key' => 'contact', 'label' => 'Visit & Contact', 'enabled' => true, 'order' => 9],
         ];
 
         SiteSetting::setMany([
-            'primary_color' => '#dc2626',
+            'primary_color' => '#f59e0b',
             'secondary_color' => '#0f172a',
-            'accent_color' => '#f59e0b',
+            'accent_color' => '#1e3a8a',
             'bg_color' => '#f8fafc',
             'heading_color' => '#0f172a',
             'text_color' => '#334155',

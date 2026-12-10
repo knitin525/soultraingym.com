@@ -41,7 +41,12 @@ class User extends Authenticatable
 
     public function isMember(): bool
     {
-        return $this->role === 'member' && $this->is_active;
+        if (!$this->is_active) {
+            return false;
+        }
+
+        return $this->role === 'member'
+            || ($this->relationLoaded('member') ? $this->member !== null : $this->member()->exists());
     }
 
     public function member(): HasOne

@@ -8,6 +8,7 @@ use App\Models\MemberStory;
 use App\Models\Program;
 use App\Models\SiteSetting;
 use App\Models\Trainer;
+use App\Support\WebsiteContentDefaults;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Inertia\Inertia;
@@ -44,22 +45,26 @@ class PublicController extends Controller
             ->get();
 
         $stories = MemberStory::query()
-            ->where('is_published', true)
+            ->publiclyVisible()
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
+
+        $goalPages = WebsiteContentDefaults::mergeGoalPages($settings['goals_data'] ?? null);
+        $nutritionArticles = WebsiteContentDefaults::mergeNutritionArticles($settings['nutrition_articles'] ?? null);
 
         $rawSections = json_decode($settings['homepage_sections'] ?? '[]', true);
         if (!is_array($rawSections) || empty($rawSections)) {
             $rawSections = [
                 ['key' => 'hero', 'label' => 'Hero', 'enabled' => true, 'order' => 1],
-                ['key' => 'about', 'label' => 'About', 'enabled' => true, 'order' => 2],
-                ['key' => 'programs', 'label' => 'Facilities & Programs', 'enabled' => true, 'order' => 3],
-                ['key' => 'memberships', 'label' => 'Memberships', 'enabled' => true, 'order' => 4],
-                ['key' => 'trainers', 'label' => 'Trainers', 'enabled' => true, 'order' => 5],
-                ['key' => 'gallery', 'label' => 'Gallery & Instagram', 'enabled' => true, 'order' => 6],
-                ['key' => 'stories', 'label' => 'Member Stories', 'enabled' => true, 'order' => 7],
-                ['key' => 'contact', 'label' => 'Visit & Contact', 'enabled' => true, 'order' => 8],
+                ['key' => 'goals', 'label' => 'What Brings You to the Gym?', 'enabled' => true, 'order' => 2],
+                ['key' => 'about', 'label' => 'About', 'enabled' => true, 'order' => 3],
+                ['key' => 'programs', 'label' => 'Facilities & Programs', 'enabled' => true, 'order' => 4],
+                ['key' => 'memberships', 'label' => 'Memberships', 'enabled' => true, 'order' => 5],
+                ['key' => 'trainers', 'label' => 'Trainers', 'enabled' => true, 'order' => 6],
+                ['key' => 'gallery', 'label' => 'Gallery & Instagram', 'enabled' => true, 'order' => 7],
+                ['key' => 'stories', 'label' => 'Before & After Stories', 'enabled' => true, 'order' => 8],
+                ['key' => 'contact', 'label' => 'Visit & Contact', 'enabled' => true, 'order' => 9],
             ];
         }
 
@@ -86,11 +91,11 @@ class PublicController extends Controller
         }
 
         $navItems = [
-            ['key' => 'hero', 'label' => 'Home', 'href' => '/'],
             ['key' => 'about', 'label' => 'About', 'href' => '/about'],
             ['key' => 'programs', 'label' => 'Facilities', 'href' => '/facilities'],
             ['key' => 'memberships', 'label' => 'Plans', 'href' => '/plans'],
-            ['key' => 'trainers', 'label' => 'Trainers', 'href' => '/trainers'],
+            ['key' => 'nutrition', 'label' => 'Nutrition Guide', 'href' => '/nutrition-guide'],
+            ['key' => 'before_after', 'label' => 'Before & After', 'href' => '/before-after'],
             ['key' => 'gallery', 'label' => 'Gallery', 'href' => '/gallery'],
             ['key' => 'contact', 'label' => 'Contact', 'href' => '/contact'],
         ];
@@ -120,6 +125,8 @@ class PublicController extends Controller
         return [
             'content' => $settings,
             'aboutHighlights' => $aboutHighlights,
+            'goalPages' => $goalPages,
+            'nutritionArticles' => $nutritionArticles,
             'plans' => $plans,
             'programs' => $programs,
             'trainers' => $trainers,
@@ -191,7 +198,43 @@ class PublicController extends Controller
         $data['selectedPlanId'] = $request->query('plan') ? (string) $request->query('plan') : '';
         $type = $request->query('type', 'membership');
         $data['initialType'] = in_array($type, ['membership', 'trial', 'general'], true) ? $type : 'membership';
+
+        $goalParam = trim((string) $request->query('goal', ''));
+        $matchedGoal = collect($data['goalPages'])->first(function ($g) use ($goalParam) {
+            return $g['slug'] === $goalParam || strcasecmp($g['title'], $goalParam) === 0;
+        });
+        $data['selectedGoal'] = $matchedGoal ? $matchedGoal['title'] : $goalParam;
+
         return Inertia::render('Public/Enquire', $data);
+    }
+
+    public function goal(Request $request, string $slug): InertiaResponse
+    {
+        $data = $this->sharedPublicData($request);
+        $goal = collect($data['goalPages'])->firstWhere('slug', $slug);
+        abort_if(!$goal, 404);
+
+        $data['goal'] = $goal;
+        $data['otherGoals'] = collect($data['goalPages'])->where('slug', '!=', $slug)->values()->all();
+        $data['seo']['title'] = $goal['title'] . ' — ' . ($data['content']['gym_name'] ?? 'The Soul Train Gym & Spa');
+
+        return Inertia::render('Public/Goal', $data);
+    }
+
+    public function nutritionGuide(Request $request): InertiaResponse
+    {
+        $data = $this->sharedPublicData($request);
+        $data['seo']['title'] = ($data['content']['nutrition_heading'] ?? 'Nutrition Guide') . ' — ' . ($data['content']['gym_name'] ?? 'The Soul Train Gym & Spa');
+
+        return Inertia::render('Public/NutritionGuide', $data);
+    }
+
+    public function beforeAfter(Request $request): InertiaResponse
+    {
+        $data = $this->sharedPublicData($request);
+        $data['seo']['title'] = 'Before & After Member Stories — ' . ($data['content']['gym_name'] ?? 'The Soul Train Gym & Spa');
+
+        return Inertia::render('Public/BeforeAfter', $data);
     }
 
     public function sitemap(): Response
@@ -203,6 +246,12 @@ class PublicController extends Controller
             url('/plans'),
             url('/trainers'),
             url('/gallery'),
+            url('/nutrition-guide'),
+            url('/before-after'),
+            url('/goals/manage-my-weight'),
+            url('/goals/build-strength'),
+            url('/goals/improve-stamina'),
+            url('/goals/try-group-classes'),
             url('/contact'),
             url('/enquire'),
         ];

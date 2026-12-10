@@ -39,7 +39,8 @@ class EnquiryController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('phone', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('goal', 'like', "%{$search}%");
             });
         }
 
@@ -83,12 +84,17 @@ class EnquiryController extends Controller
 
             $today = Carbon::now('Asia/Kolkata')->toDateString();
 
+            $notesParts = array_filter([
+                $lockedEnquiry->goal ? "Goal: {$lockedEnquiry->goal}" : null,
+                $lockedEnquiry->follow_up_notes ?: $lockedEnquiry->message,
+            ]);
+
             $member = Member::query()->create([
                 'member_code' => Member::generateNextCode(),
                 'full_name' => $lockedEnquiry->name,
                 'phone' => $lockedEnquiry->phone,
                 'email' => $lockedEnquiry->email,
-                'notes' => $lockedEnquiry->follow_up_notes ?: $lockedEnquiry->message,
+                'notes' => $notesParts ? implode(' | ', $notesParts) : null,
                 'status' => 'active',
                 'joined_at' => $today,
             ]);

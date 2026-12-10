@@ -23,6 +23,9 @@ Route::get('/trainers', [PublicController::class, 'trainers'])->name('public.tra
 Route::get('/gallery', [PublicController::class, 'gallery'])->name('public.gallery');
 Route::get('/contact', [PublicController::class, 'contact'])->name('public.contact');
 Route::get('/enquire', [PublicController::class, 'enquire'])->name('public.enquire');
+Route::get('/goals/{slug}', [PublicController::class, 'goal'])->name('public.goal');
+Route::get('/nutrition-guide', [PublicController::class, 'nutritionGuide'])->name('public.nutrition');
+Route::get('/before-after', [PublicController::class, 'beforeAfter'])->name('public.before_after');
 
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [PublicController::class, 'robots'])->name('robots');
@@ -89,7 +92,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Website Content
         Route::get('/content', [AdminContentController::class, 'index'])->name('content.index');
         Route::post('/content/copy', [AdminContentController::class, 'updateCopy'])->name('content.copy');
+        Route::post('/content/goals', [AdminContentController::class, 'updateGoals'])->name('content.goals.update');
+        Route::post('/content/nutrition', [AdminContentController::class, 'updateNutrition'])->name('content.nutrition.update');
         Route::post('/content/programs', [AdminContentController::class, 'storeProgram'])->name('content.programs.store');
+        Route::post('/content/programs/{program}', [AdminContentController::class, 'updateProgram'])->name('content.programs.post_update');
         Route::put('/content/programs/{program}', [AdminContentController::class, 'updateProgram'])->name('content.programs.update');
         Route::delete('/content/programs/{program}', [AdminContentController::class, 'destroyProgram'])->name('content.programs.destroy');
         Route::post('/content/trainers', [AdminContentController::class, 'storeTrainer'])->name('content.trainers.store');
@@ -99,6 +105,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/content/gallery/{galleryItem}', [AdminContentController::class, 'updateGallery'])->name('content.gallery.update');
         Route::delete('/content/gallery/{galleryItem}', [AdminContentController::class, 'destroyGallery'])->name('content.gallery.destroy');
         Route::post('/content/stories', [AdminContentController::class, 'storeStory'])->name('content.stories.store');
+        Route::post('/content/stories/{story}', [AdminContentController::class, 'updateStory'])->name('content.stories.post_update');
         Route::put('/content/stories/{story}', [AdminContentController::class, 'updateStory'])->name('content.stories.update');
         Route::delete('/content/stories/{story}', [AdminContentController::class, 'destroyStory'])->name('content.stories.destroy');
 

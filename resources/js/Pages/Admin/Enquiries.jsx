@@ -99,7 +99,7 @@ export default function Enquiries({ enquiries, plans = [], filters }) {
                         <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                             <tr>
                                 <th className="px-4 py-3">Visitor</th>
-                                <th className="px-4 py-3">Type / Plan</th>
+                                <th className="px-4 py-3">Type / Goal / Plan</th>
                                 <th className="px-4 py-3">Date</th>
                                 <th className="px-4 py-3">Status &amp; Notes</th>
                                 <th className="px-4 py-3 text-right">Actions</th>
@@ -121,9 +121,16 @@ export default function Enquiries({ enquiries, plans = [], filters }) {
                                             {enq.email && <div className="text-xs text-slate-500">{enq.email}</div>}
                                         </td>
                                         <td className="px-4 py-3.5">
-                                            <span className="inline-block px-2 py-0.5 rounded bg-slate-800 text-white text-[11px] font-semibold capitalize">
-                                                {enq.enquiry_type}
-                                            </span>
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                <span className="inline-block px-2 py-0.5 rounded bg-slate-800 text-white text-[11px] font-semibold capitalize">
+                                                    {enq.enquiry_type}
+                                                </span>
+                                                {enq.goal && (
+                                                    <span className="inline-block px-2 py-0.5 rounded bg-amber-100 text-slate-900 border border-amber-300 text-[11px] font-semibold">
+                                                        Goal: {enq.goal}
+                                                    </span>
+                                                )}
+                                            </div>
                                             {enq.plan && (
                                                 <div className="text-xs font-semibold text-red-700 mt-1">
                                                     {enq.plan.name} ({enq.plan.formatted_price})

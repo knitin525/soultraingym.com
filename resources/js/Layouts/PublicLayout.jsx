@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Camera, Clock, MapPin, Menu, Phone, UserCircle, X } from 'lucide-react';
 
+function getContrastButtonText(hex) {
+    if (!hex || typeof hex !== 'string' || !hex.startsWith('#') || (hex.length !== 7 && hex.length !== 4)) {
+        return '#0f172a';
+    }
+    const full = hex.length === 4
+        ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`
+        : hex;
+    const r = parseInt(full.slice(1, 3), 16);
+    const g = parseInt(full.slice(3, 5), 16);
+    const b = parseInt(full.slice(5, 7), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance > 0.58 ? '#0f172a' : '#ffffff';
+}
+
 export default function PublicLayout({
     content = {},
     navItems = [],
@@ -9,14 +23,17 @@ export default function PublicLayout({
     seo = {},
     children,
 }) {
-    const { site, url } = usePage();
-    const currentPath = (url || '/').split('?')[0];
+    const page = usePage();
+    const { site } = page.props;
+    const currentPath = (page.url || '/').split('?')[0];
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+    const primaryColor = site?.primary_color || '#f59e0b';
     const themeVars = {
-        '--gym-primary': site?.primary_color || '#dc2626',
+        '--gym-primary': primaryColor,
+        '--gym-btn-text': getContrastButtonText(primaryColor),
         '--gym-secondary': site?.secondary_color || '#0f172a',
-        '--gym-accent': site?.accent_color || '#f59e0b',
+        '--gym-accent': site?.accent_color || '#1e3a8a',
         '--gym-bg': site?.theme_mode === 'dark' ? '#0f172a' : (site?.bg_color || '#f8fafc'),
         '--gym-surface': site?.theme_mode === 'dark' ? '#1e293b' : '#ffffff',
         '--gym-heading': site?.theme_mode === 'dark' ? '#f8fafc' : (site?.heading_color || '#0f172a'),
@@ -32,7 +49,7 @@ export default function PublicLayout({
     };
 
     return (
-        <div style={themeVars} className="min-h-screen flex flex-col overflow-x-hidden">
+        <div style={themeVars} className="min-h-screen flex flex-col overflow-x-clip">
             <Head>
                 <title>{seo.title || 'The Soul Train Gym & Spa'}</title>
                 <meta name="description" content={seo.description || ''} />
@@ -41,7 +58,7 @@ export default function PublicLayout({
                 <script type="application/ld+json">{JSON.stringify(seo.schema || {})}</script>
             </Head>
 
-            <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+            <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-24 flex items-center justify-between gap-4">
                     <Link href="/" className="flex items-center shrink-0" aria-label={site?.gym_name || 'The Soul Train Gym & Spa'}>
                         <img
@@ -51,12 +68,12 @@ export default function PublicLayout({
                         />
                     </Link>
 
-                    <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Primary Navigation">
                         {navItems.map((item) => (
                             <Link
                                 key={item.key}
                                 href={item.href}
-                                className={`px-3.5 py-2 rounded-lg text-[15px] font-semibold transition-colors ${
+                                className={`px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition-colors ${
                                     isActive(item.href)
                                         ? 'text-blue-900 bg-blue-50'
                                         : 'text-slate-700 hover:text-blue-900 hover:bg-slate-100'
@@ -132,6 +149,7 @@ export default function PublicLayout({
                     </div>
                 )}
             </header>
+            <div className="h-24 shrink-0" aria-hidden="true" />
 
             <main className="flex-1">{children}</main>
 

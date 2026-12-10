@@ -14,6 +14,7 @@ class Enquiry extends Model
         'email',
         'membership_plan_id',
         'program_interest',
+        'goal',
         'preferred_date',
         'message',
         'status',

@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-    --gym-primary: #dc2626;
+    --gym-primary: #f59e0b;
+    --gym-btn-text: #0f172a;
     --gym-secondary: #0f172a;
-    --gym-accent: #f59e0b;
+    --gym-accent: #1e3a8a;
     --gym-bg: #f8fafc;
     --gym-surface: #ffffff;
     --gym-surface-alt: #f1f5f9;
@@ -24,7 +25,7 @@ body {
     font-family: var(--gym-font-body);
     background-color: var(--gym-bg);
     color: var(--gym-text);
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .gym-heading {
@@ -34,11 +35,11 @@ body {
 
 .btn-gym-primary {
     background-color: var(--gym-primary);
-    color: #ffffff;
+    color: var(--gym-btn-text);
     border-radius: var(--gym-btn-radius);
-    font-weight: 600;
+    font-weight: 700;
     transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
-    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--gym-primary) 60%, transparent);
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--gym-primary) 55%, transparent);
 }
 
 .btn-gym-primary:hover {
@@ -47,8 +48,8 @@ body {
 }
 
 .btn-gym-outline {
-    border: 1.5px solid var(--gym-primary);
-    color: var(--gym-primary);
+    border: 1.5px solid var(--gym-secondary);
+    color: var(--gym-secondary);
     background: transparent;
     border-radius: var(--gym-btn-radius);
     font-weight: 600;
@@ -56,7 +57,7 @@ body {
 }
 
 .btn-gym-outline:hover {
-    background-color: var(--gym-primary);
+    background-color: var(--gym-secondary);
     color: #ffffff;
 }
 
