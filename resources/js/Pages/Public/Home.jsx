@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import PublicLayout from '../../Layouts/PublicLayout';
-import AboutShowcase from '../../Components/AboutShowcase';
 import BeforeAfterSlider from '../../Components/BeforeAfterSlider';
 import {
     Activity,
@@ -261,7 +260,82 @@ export default function Home({
                 return (
                     <section key="about" id="about" className="bg-white border-y border-slate-200/80">
                         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-12 md:py-16">
-                            <AboutShowcase content={content} aboutHighlights={aboutHighlights} />
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                                <div className="lg:col-span-5 order-2 lg:order-1">
+                                    {hasApprovedAboutPhoto ? (
+                                        <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white p-2 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.16)]">
+                                            <img
+                                                src={content.about_image_path}
+                                                alt="Training at The Soul Train Gym & Spa"
+                                                className="w-full h-[310px] sm:h-[360px] object-cover rounded-xl"
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-7 space-y-4">
+                                            <div className="text-xs font-bold uppercase tracking-wider text-blue-900">
+                                                Facility Highlights
+                                            </div>
+                                            <div className="space-y-3">
+                                                {aboutHighlights.map((item, idx) => (
+                                                    <div
+                                                        key={idx}
+                                                        className="rounded-xl bg-white border border-slate-200/80 p-4 flex items-center justify-between gap-4"
+                                                    >
+                                                        <span className="text-sm font-medium text-slate-500">{item.label}</span>
+                                                        <span className="text-base font-bold text-slate-900 text-right">{item.value}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div className="lg:col-span-7 order-1 lg:order-2 space-y-4">
+                                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-900">
+                                        About Us
+                                    </span>
+                                    <h2 className="gym-heading text-3xl sm:text-4xl font-extrabold leading-tight">
+                                        {content.about_heading || 'A closer look at Soul Train'}
+                                    </h2>
+                                    <p className="text-base sm:text-lg leading-relaxed" style={{ color: 'var(--gym-text)' }}>
+                                        {content.about_body}
+                                    </p>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                                        {(aboutHighlights.length > 0
+                                            ? aboutHighlights.slice(0, 2)
+                                            : [
+                                                  { label: 'Facility Size', value: '12,000+ sq. ft.' },
+                                                  { label: 'Schedule', value: 'Open 7 Days' },
+                                              ]
+                                        ).map((item, idx) => (
+                                            <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-center sm:text-left">
+                                                <div className="text-base font-extrabold text-blue-900">{item.value}</div>
+                                                <div className="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">{item.label}</div>
+                                            </div>
+                                        ))}
+                                        <div className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-center sm:text-left">
+                                            <div className="text-base font-extrabold text-slate-900">Sector 20</div>
+                                            <div className="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">Panchkula</div>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-2 flex flex-wrap gap-3">
+                                        <Link
+                                            href="/about"
+                                            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm sm:text-base font-semibold rounded-[10px] border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
+                                        >
+                                            More About Us
+                                        </Link>
+                                        <Link
+                                            href="/facilities"
+                                            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm sm:text-base font-semibold rounded-[10px] border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors"
+                                        >
+                                            Explore Facilities &amp; Programs
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div className="border-t border-slate-200/80 bg-slate-50/50">
