@@ -93,7 +93,7 @@ export default function Home({
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                                 <div className="lg:col-span-6 space-y-4">
                                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-950/5 text-blue-900 border border-blue-900/15">
-                                        <MapPin className="w-3.5 h-3.5 text-amber-600" />
+                                        <MapPin className="w-3.5 h-3.5 text-blue-700" />
                                         {content.hero_brand_label || 'The Soul Train Gym & Spa · Sector 20, Panchkula'}
                                     </span>
 
@@ -151,10 +151,10 @@ export default function Home({
                                     ) : (
                                         <div className="rounded-2xl border border-slate-800 bg-[#0f172a] text-white p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.28)] space-y-5 relative overflow-hidden">
                                             <div className="flex items-center justify-between gap-2">
-                                                <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                                                <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
                                                     Sector 20, Panchkula
                                                 </span>
-                                                <span className="px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-bold">
+                                                <span className="px-2.5 py-1 rounded-full bg-blue-700 text-white text-xs font-bold">
                                                     Open 7 Days
                                                 </span>
                                             </div>
@@ -167,7 +167,7 @@ export default function Home({
                                             </p>
                                             <div className="grid grid-cols-2 gap-3">
                                                 <div className="rounded-xl bg-white/10 border border-white/10 p-3.5">
-                                                    <div className="text-lg font-extrabold text-amber-400">12,000+ sq. ft.</div>
+                                                    <div className="text-lg font-extrabold text-blue-300">12,000+ sq. ft.</div>
                                                     <div className="text-xs text-slate-300">Rooftop Facility</div>
                                                 </div>
                                                 <div className="rounded-xl bg-white/10 border border-white/10 p-3.5">
@@ -181,7 +181,7 @@ export default function Home({
                                                         href={content.instagram_url}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-1.5 text-amber-300 hover:underline font-semibold"
+                                                        className="inline-flex items-center gap-1.5 text-blue-300 hover:underline font-semibold"
                                                     >
                                                         <Camera className="w-3.5 h-3.5" />
                                                         @thesoultraingym
@@ -213,7 +213,7 @@ export default function Home({
                         <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
                             <div className="max-w-2xl mb-7 sm:mb-9">
                                 <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-900">
-                                    <Compass className="w-4 h-4 text-amber-500" />
+                                    <Compass className="w-4 h-4 text-blue-700" />
                                     Start With Your Goal
                                 </span>
                                 <h2 className="gym-heading text-2xl sm:text-4xl font-extrabold mt-1">
@@ -231,10 +231,10 @@ export default function Home({
                                         <Link
                                             key={goal.slug}
                                             href={`/goals/${goal.slug}`}
-                                            className="group rounded-2xl border-2 border-slate-200 hover:border-amber-500 bg-slate-50/70 hover:bg-white p-5 sm:p-6 transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-4"
+                                            className="group rounded-2xl border-2 border-slate-200 hover:border-blue-700 bg-slate-50/70 hover:bg-white p-5 sm:p-6 transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-4"
                                         >
                                             <div className="space-y-3">
-                                                <div className="w-11 h-11 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                                                <div className="w-11 h-11 rounded-xl bg-[#0f172a] text-blue-300 flex items-center justify-center group-hover:bg-blue-700 group-hover:text-white transition-colors">
                                                     <GoalIcon className="w-5 h-5" />
                                                 </div>
                                                 <h3 className="gym-heading text-lg sm:text-xl font-extrabold">
@@ -244,7 +244,7 @@ export default function Home({
                                                     {goal.card_summary}
                                                 </p>
                                             </div>
-                                            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-900 group-hover:text-amber-700">
+                                            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-900 group-hover:text-blue-700">
                                                 Explore Options
                                                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                                             </div>
@@ -397,7 +397,7 @@ export default function Home({
                                                         alt={prog.name}
                                                         className="w-full h-full object-cover"
                                                     />
-                                                    <span className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-[#0f172a]/90 text-amber-400 flex items-center justify-center shadow">
+                                                    <span className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-[#0f172a]/90 text-blue-300 flex items-center justify-center shadow">
                                                         <Icon className="w-4 h-4" />
                                                     </span>
                                                     <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-white/90 text-slate-900 text-xs font-extrabold">
@@ -461,12 +461,12 @@ export default function Home({
                                         key={plan.id}
                                         className={`relative rounded-2xl bg-white p-7 flex flex-col justify-between transition-shadow ${
                                             plan.is_popular
-                                                ? 'border-2 border-amber-500 shadow-xl'
+                                                ? 'border-2 border-blue-700 shadow-xl'
                                                 : 'border border-slate-200 shadow-sm'
                                         }`}
                                     >
                                         {plan.is_popular && (
-                                            <span className="absolute -top-3.5 right-5 px-3.5 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-bold uppercase tracking-wide shadow">
+                                            <span className="absolute -top-3.5 right-5 px-3.5 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wide shadow">
                                                 Most Popular
                                             </span>
                                         )}
@@ -630,7 +630,7 @@ export default function Home({
                                                 />
                                             ) : (
                                                 <div className="w-full h-44 bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 flex flex-col justify-between">
-                                                    <Camera className="w-7 h-7 text-amber-400" />
+                                                    <Camera className="w-7 h-7 text-blue-400" />
                                                     <div>
                                                         <div className="font-bold text-base">{item.title || 'Instagram Post'}</div>
                                                         {item.instagram_url && (
@@ -638,7 +638,7 @@ export default function Home({
                                                                 href={item.instagram_url}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="inline-flex items-center gap-1 text-xs text-amber-300 hover:underline mt-2"
+                                                                className="inline-flex items-center gap-1 text-xs text-blue-300 hover:underline mt-2"
                                                             >
                                                                 Open on Instagram <ArrowRight className="w-3.5 h-3.5" />
                                                             </a>
@@ -713,12 +713,12 @@ export default function Home({
                                             )}
                                             <div className="flex flex-wrap items-center justify-between gap-2">
                                                 {story.milestone ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-slate-900 text-xs font-bold">
-                                                        <Award className="w-3.5 h-3.5 text-amber-600" />
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-xs font-bold">
+                                                        <Award className="w-3.5 h-3.5 text-blue-700" />
                                                         {story.milestone}
                                                     </span>
                                                 ) : (
-                                                    <div className="flex gap-1 text-amber-500">
+                                                    <div className="flex gap-1 text-blue-700">
                                                         {Array.from({ length: story.rating || 5 }).map((_, i) => (
                                                             <Star key={i} className="w-4 h-4 fill-current" />
                                                         ))}
@@ -1061,7 +1061,7 @@ export default function Home({
             <section className="bg-[#0f172a] text-white py-14">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 text-center space-y-4">
                     <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                        Train on the rooftop<span className="text-amber-400">.</span>
+                        Train on the rooftop<span className="text-red-500">.</span>
                     </h2>
                     <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto">
                         Visit The Soul Train Gym &amp; Spa in Sector 20, Panchkula or book a free trial session with our team.

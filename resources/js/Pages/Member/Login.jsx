@@ -24,7 +24,7 @@ export default function Login() {
 
             <div className="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
                 <div className="text-center mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto mb-3">
                         <UserCircle className="w-7 h-7" />
                     </div>
                     <h1 className="text-xl font-extrabold text-slate-900">{site?.gym_name || 'The Soul Train Gym & Spa'}</h1>
@@ -59,7 +59,7 @@ export default function Login() {
                             <label htmlFor="member-password" className="block text-xs font-semibold text-slate-700">
                                 Password
                             </label>
-                            <Link href="/member/forgot-password" className="text-xs text-red-600 hover:underline">
+                            <Link href="/member/forgot-password" className="text-xs text-blue-700 hover:underline">
                                 Forgot password?
                             </Link>
                         </div>
@@ -76,7 +76,7 @@ export default function Login() {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+                        className="w-full py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
                     >
                         {processing ? 'Signing in...' : 'Sign In to Member Portal'}
                     </button>

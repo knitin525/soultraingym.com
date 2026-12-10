@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Member;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Models\SiteSetting;
+use App\Support\AttendanceCalendarBuilder;
 use App\Support\Money;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -36,9 +37,12 @@ class PortalController extends Controller
         $outstanding = max(0, $totalAgreed - $totalPaid);
         $currentMembership = $member->memberships->firstWhere('status', 'active') ?? $member->memberships->first();
 
+        $attendanceCalendar = AttendanceCalendarBuilder::buildForMonth($member, $request->query('month'));
+
         return Inertia::render('Member/Portal', [
             'member' => $member,
             'currentMembership' => $currentMembership,
+            'attendanceCalendar' => $attendanceCalendar,
             'summary' => [
                 'totalAgreedFormatted' => Money::formatInr($totalAgreed),
                 'totalPaidFormatted' => Money::formatInr($totalPaid),

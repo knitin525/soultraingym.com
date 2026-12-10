@@ -7,9 +7,9 @@ export default function Appearance({ settings, sections = [] }) {
     const { data, setData, post, processing } = useForm({
         gym_name: settings.gym_name || 'The Soul Train Gym & Spa',
         tagline: settings.tagline || '',
-        primary_color: settings.primary_color || '#f59e0b',
+        primary_color: settings.primary_color || '#1d4ed8',
         secondary_color: settings.secondary_color || '#0f172a',
-        accent_color: settings.accent_color || '#1e3a8a',
+        accent_color: settings.accent_color || '#dc2626',
         bg_color: settings.bg_color || '#f8fafc',
         heading_color: settings.heading_color || '#0f172a',
         text_color: settings.text_color || '#334155',

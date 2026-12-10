@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Link, useForm } from '@inertiajs/react';
+import { Link, router, useForm } from '@inertiajs/react';
 import AdminLayout from '../../Layouts/AdminLayout';
-import { ArrowLeft, CreditCard, KeyRound, Printer, RefreshCw } from 'lucide-react';
+import AttendanceCalendar from '../../Components/AttendanceCalendar';
+import { ArrowLeft, CalendarCheck, CreditCard, KeyRound, Printer, RefreshCw } from 'lucide-react';
 
 function makeIdempotencyKey() {
     if (typeof crypto !== 'undefined' && crypto.randomUUID) {
@@ -10,7 +11,7 @@ function makeIdempotencyKey() {
     return `pay-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export default function MemberShow({ member, plans = [], today }) {
+export default function MemberShow({ member, plans = [], attendanceCalendar, today }) {
     const [activeMembershipId, setActiveMembershipId] = useState(
         member.memberships?.[0]?.id ? String(member.memberships[0].id) : ''
     );
@@ -19,10 +20,18 @@ export default function MemberShow({ member, plans = [], today }) {
         full_name: member.full_name || '',
         phone: member.phone || '',
         email: member.email || '',
+        biometric_code: member.biometric_code || '',
         address: member.address || '',
         emergency_contact: member.emergency_contact || '',
         notes: member.notes || '',
         status: member.status || 'active',
+    });
+
+    const attendanceForm = useForm({
+        attendance_date: today,
+        status: 'present',
+        check_in_time: '',
+        notes: '',
     });
 
     const paymentForm = useForm({
@@ -228,6 +237,15 @@ export default function MemberShow({ member, plans = [], today }) {
                             </div>
                         )}
                     </div>
+
+                    {attendanceCalendar && (
+                        <AttendanceCalendar
+                            calendar={attendanceCalendar}
+                            onMonthChange={(nextMonth) =>
+                                router.get(`/admin/members/${member.id}`, { month: nextMonth }, { preserveScroll: true, preserveState: true })
+                            }
+                        />
+                    )}
                 </div>
 
                 {/* Right: Profile, Renew, Portal Access */}
@@ -340,11 +358,77 @@ export default function MemberShow({ member, plans = [], today }) {
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
+                            attendanceForm.post(`/admin/members/${member.id}/attendance`, {
+                                preserveScroll: true,
+                                onSuccess: () => attendanceForm.setData('notes', ''),
+                            });
+                        }}
+                        className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3"
+                    >
+                        <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <CalendarCheck className="w-4 h-4 text-blue-700" />
+                            Mark Attendance (Desk / Punch Override)
+                        </h2>
+                        <div className="grid grid-cols-2 gap-3">
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                                <input
+                                    type="date"
+                                    required
+                                    value={attendanceForm.data.attendance_date}
+                                    onChange={(e) => attendanceForm.setData('attendance_date', e.target.value)}
+                                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                                <select
+                                    value={attendanceForm.data.status}
+                                    onChange={(e) => attendanceForm.setData('status', e.target.value)}
+                                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white"
+                                >
+                                    <option value="present">Present</option>
+                                    <option value="absent">Absent</option>
+                                    <option value="leave">Leave / Holiday</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 mb-1">Check-in Time (optional)</label>
+                                <input
+                                    type="time"
+                                    value={attendanceForm.data.check_in_time}
+                                    onChange={(e) => attendanceForm.setData('check_in_time', e.target.value)}
+                                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-700 mb-1">Note (optional)</label>
+                                <input
+                                    type="text"
+                                    placeholder="e.g. Morning batch"
+                                    value={attendanceForm.data.notes}
+                                    onChange={(e) => attendanceForm.setData('notes', e.target.value)}
+                                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                                />
+                            </div>
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={attendanceForm.processing}
+                            className="w-full py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                        >
+                            Save Attendance
+                        </button>
+                    </form>
+
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
                             profileForm.patch(`/admin/members/${member.id}`, { preserveScroll: true });
                         }}
                         className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3"
                     >
-                        <h2 className="text-sm font-bold text-slate-900">Member Profile</h2>
+                        <h2 className="text-sm font-bold text-slate-900">Member Profile &amp; Punch ID</h2>
                         <div>
                             <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
                             <input
@@ -354,6 +438,19 @@ export default function MemberShow({ member, plans = [], today }) {
                                 onChange={(e) => profileForm.setData('full_name', e.target.value)}
                                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                             />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-700 mb-1">Biometric / Punch Machine ID (optional)</label>
+                            <input
+                                type="text"
+                                placeholder={`Defaults to ${member.member_code} if empty`}
+                                value={profileForm.data.biometric_code}
+                                onChange={(e) => profileForm.setData('biometric_code', e.target.value)}
+                                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                            />
+                            {profileForm.errors.biometric_code && (
+                                <p className="text-xs text-red-600 mt-1">{profileForm.errors.biometric_code}</p>
+                            )}
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <div>

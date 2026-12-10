@@ -74,9 +74,9 @@ class SettingsController extends Controller
         ];
 
         SiteSetting::setMany([
-            'primary_color' => '#f59e0b',
+            'primary_color' => '#1d4ed8',
             'secondary_color' => '#0f172a',
-            'accent_color' => '#1e3a8a',
+            'accent_color' => '#dc2626',
             'bg_color' => '#f8fafc',
             'heading_color' => '#0f172a',
             'text_color' => '#334155',

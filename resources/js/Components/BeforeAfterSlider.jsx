@@ -60,10 +60,10 @@ export default function BeforeAfterSlider({
             </div>
 
             <div
-                className="absolute inset-y-0 w-0.5 bg-amber-400 shadow-[0_0_8px_rgba(0,0,0,0.6)] pointer-events-none z-10"
+                className="absolute inset-y-0 w-0.5 bg-blue-600 shadow-[0_0_8px_rgba(0,0,0,0.6)] pointer-events-none z-10"
                 style={{ left: `${position}%` }}
             >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-amber-400 text-slate-950 shadow-lg border-2 border-white flex items-center justify-center">
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-blue-700 text-white shadow-lg border-2 border-white flex items-center justify-center">
                     <MoveHorizontal className="w-4 h-4" />
                 </div>
             </div>
@@ -71,7 +71,7 @@ export default function BeforeAfterSlider({
             <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-slate-900/85 text-white text-[11px] font-semibold backdrop-blur-xs pointer-events-none">
                 Before{beforeLabel ? ` · ${beforeLabel}` : ''}
             </span>
-            <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-[11px] font-bold shadow pointer-events-none">
+            <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-blue-700 text-white text-[11px] font-bold shadow pointer-events-none">
                 After{afterLabel ? ` · ${afterLabel}` : ''}
             </span>
 

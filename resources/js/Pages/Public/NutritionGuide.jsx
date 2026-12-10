@@ -12,9 +12,9 @@ export default function NutritionGuide({
 }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-amber-500">
+            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-blue-700">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-4">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
                         <Apple className="w-3.5 h-3.5" />
                         Nutrition Guide
                     </span>
@@ -40,13 +40,13 @@ export default function NutritionGuide({
                                         <span className="text-xs font-bold uppercase tracking-wider text-blue-900">
                                             Article 0{idx + 1}
                                         </span>
-                                        <BookOpen className="w-4 h-4 text-amber-500" />
+                                        <BookOpen className="w-4 h-4 text-blue-700" />
                                     </div>
                                     <h2 className="gym-heading text-xl sm:text-2xl font-extrabold leading-snug">
                                         {article.title}
                                     </h2>
                                     {article.summary && (
-                                        <p className="text-sm font-medium text-slate-600 border-l-2 border-amber-400 pl-3">
+                                        <p className="text-sm font-medium text-slate-600 border-l-2 border-blue-600 pl-3">
                                             {article.summary}
                                         </p>
                                     )}

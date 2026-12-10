@@ -59,7 +59,7 @@ export default function Enquire({
                 <div className="max-w-3xl mx-auto px-4 sm:px-6">
                     <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-10 shadow-sm">
                         {data.goal && (
-                            <div className="mb-4 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-slate-900 flex items-center justify-between gap-2">
+                            <div className="mb-4 rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-sm text-slate-900 flex items-center justify-between gap-2">
                                 <span>
                                     Selected Goal: <strong>{data.goal}</strong>
                                 </span>

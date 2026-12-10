@@ -76,6 +76,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('/members/{member}', [AdminMemberController::class, 'update'])->name('members.update');
         Route::post('/members/{member}/renew', [AdminMemberController::class, 'renew'])->name('members.renew');
         Route::post('/members/{member}/portal-access', [AdminMemberController::class, 'portalAccess'])->name('members.portal-access');
+        Route::post('/members/{member}/attendance', [AdminMemberController::class, 'recordAttendance'])->name('members.attendance');
 
         // Fees, Payments, Receipts & WhatsApp
         Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');

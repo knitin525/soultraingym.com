@@ -51,7 +51,7 @@ export default function AboutShowcase({
                             </div>
                         )}
                         <div className="bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#1e3a8a] text-white px-6 sm:px-7 py-6 sm:py-7">
-                            <span className="inline-block mb-3.5 px-4 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-md">
+                            <span className="inline-block mb-3.5 px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-extrabold uppercase tracking-wider shadow-md">
                                 {content.founder_badge || 'Founder Message'}
                             </span>
                             {founderParagraphs.length > 0 && (
@@ -64,7 +64,7 @@ export default function AboutShowcase({
                             {(content.founder_name || content.founder_title) && (
                                 <div className="mt-5 pt-4 border-t border-white/15">
                                     {content.founder_name && (
-                                        <div className="font-extrabold text-base text-amber-400">{content.founder_name}</div>
+                                        <div className="font-extrabold text-base text-blue-300">{content.founder_name}</div>
                                     )}
                                     {content.founder_title && (
                                         <div className="text-xs text-slate-300 mt-0.5">{content.founder_title}</div>
@@ -86,7 +86,7 @@ export default function AboutShowcase({
 
             <div className="lg:col-span-7 order-1 lg:order-2 space-y-5">
                 <div className="space-y-3">
-                    <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-slate-900 text-xs font-bold uppercase tracking-wider">
+                    <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-xs font-bold uppercase tracking-wider">
                         About Us
                     </span>
                     <h2 className="gym-heading text-3xl sm:text-4xl font-extrabold leading-tight">
@@ -113,7 +113,7 @@ export default function AboutShowcase({
                                     <div className="flex flex-wrap items-center gap-2">
                                         <h3 className="gym-heading text-base sm:text-lg font-extrabold">{item.label}</h3>
                                         {item.value && (
-                                            <span className="text-xs font-bold text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
+                                            <span className="text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full">
                                                 {item.value}
                                             </span>
                                         )}

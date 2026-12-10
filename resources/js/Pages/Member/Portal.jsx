@@ -1,9 +1,14 @@
 import React from 'react';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import AttendanceCalendar from '../../Components/AttendanceCalendar';
 import { Calendar, CreditCard, LogOut, Printer, UserCheck } from 'lucide-react';
 
-export default function Portal({ member, currentMembership, summary }) {
+export default function Portal({ member, currentMembership, attendanceCalendar, summary }) {
     const { site } = usePage().props;
+
+    const handleMonthChange = (nextMonth) => {
+        router.get('/member', { month: nextMonth }, { preserveScroll: true, preserveState: true });
+    };
 
     return (
         <div className="min-h-screen bg-slate-100">
@@ -51,7 +56,7 @@ export default function Portal({ member, currentMembership, summary }) {
                     <>
                         <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 uppercase">
+                                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 uppercase">
                                     <UserCheck className="w-4 h-4" />
                                     {member.member_code}
                                 </div>
@@ -61,10 +66,10 @@ export default function Portal({ member, currentMembership, summary }) {
                                 <p className="text-xs text-slate-500 mt-0.5">{member.phone}</p>
                             </div>
                             {currentMembership && (
-                                <div className="rounded-xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm">
+                                <div className="rounded-xl bg-[#0f172a] text-white px-4 py-3 text-xs sm:text-sm border-l-4 border-blue-600">
                                     <div className="text-slate-400 text-[11px] uppercase font-semibold">Current Plan</div>
                                     <div className="font-bold text-base">{currentMembership.plan_name}</div>
-                                    <div className="text-amber-400 text-xs mt-0.5">
+                                    <div className="text-blue-300 text-xs mt-0.5">
                                         Valid: {currentMembership.start_date?.slice(0, 10)} → {currentMembership.expiry_date?.slice(0, 10)}
                                     </div>
                                 </div>
@@ -79,7 +84,7 @@ export default function Portal({ member, currentMembership, summary }) {
                                 </div>
                                 <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
                                     <div className="text-xs font-semibold text-slate-500">Total Paid</div>
-                                    <div className="text-2xl font-extrabold text-emerald-700 mt-1">{summary.totalPaidFormatted}</div>
+                                    <div className="text-2xl font-extrabold text-blue-700 mt-1">{summary.totalPaidFormatted}</div>
                                 </div>
                                 <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
                                     <div className="text-xs font-semibold text-slate-500">Outstanding Balance</div>
@@ -90,10 +95,14 @@ export default function Portal({ member, currentMembership, summary }) {
                             </div>
                         )}
 
+                        {attendanceCalendar && (
+                            <AttendanceCalendar calendar={attendanceCalendar} onMonthChange={handleMonthChange} />
+                        )}
+
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                             <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                                 <div className="px-5 py-4 border-b border-slate-100 font-bold text-sm text-slate-900 flex items-center gap-2">
-                                    <Calendar className="w-4 h-4 text-red-600" />
+                                    <Calendar className="w-4 h-4 text-blue-700" />
                                     Membership &amp; Renewal History
                                 </div>
                                 <div className="divide-y divide-slate-100">

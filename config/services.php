@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'punch_machine' => [
+        'secret' => env('PUNCH_MACHINE_SECRET'),
+    ],
+
 ];

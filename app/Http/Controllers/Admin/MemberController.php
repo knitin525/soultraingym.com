@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Member;
+use App\Models\MemberAttendance;
 use App\Models\Membership;
 use App\Models\MembershipPlan;
 use App\Models\User;
+use App\Support\AttendanceCalendarBuilder;
 use App\Support\Money;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -14,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -130,13 +133,14 @@ class MemberController extends Controller
             ->with('success', "Member {$member->member_code} created.");
     }
 
-    public function show(Member $member): Response
+    public function show(Request $request, Member $member): Response
     {
         $member->load(['memberships.payments', 'payments', 'user']);
 
         return Inertia::render('Admin/MemberShow', [
             'member' => $member,
             'plans' => MembershipPlan::query()->where('is_active', true)->orderBy('sort_order')->get(),
+            'attendanceCalendar' => AttendanceCalendarBuilder::buildForMonth($member, $request->query('month')),
             'today' => Carbon::now('Asia/Kolkata')->toDateString(),
         ]);
     }
@@ -147,11 +151,14 @@ class MemberController extends Controller
             'full_name' => ['required', 'string', 'min:2', 'max:150'],
             'phone' => ['required', 'string', 'min:8', 'max:25'],
             'email' => ['nullable', 'email', 'max:160'],
+            'biometric_code' => ['nullable', 'string', 'max:60', Rule::unique('members', 'biometric_code')->ignore($member->id)],
             'address' => ['nullable', 'string', 'max:255'],
             'emergency_contact' => ['nullable', 'string', 'max:160'],
             'notes' => ['nullable', 'string', 'max:1500'],
             'status' => ['required', 'in:active,archived'],
         ]);
+
+        $validated['biometric_code'] = !empty($validated['biometric_code']) ? trim($validated['biometric_code']) : null;
 
         $member->update($validated);
 
@@ -262,5 +269,37 @@ class MemberController extends Controller
         }
 
         return back()->with('success', 'Member portal login credentials saved.');
+    }
+
+    public function recordAttendance(Request $request, Member $member): RedirectResponse
+    {
+        $validated = $request->validate([
+            'attendance_date' => ['required', 'date'],
+            'status' => ['required', 'in:present,absent,leave,holiday'],
+            'check_in_time' => ['nullable', 'date_format:H:i'],
+            'notes' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $checkInAt = null;
+        if ($validated['status'] === 'present') {
+            $timeStr = $validated['check_in_time'] ?: Carbon::now('Asia/Kolkata')->format('H:i');
+            $checkInAt = Carbon::parse("{$validated['attendance_date']} {$timeStr}", 'Asia/Kolkata');
+        }
+
+        MemberAttendance::query()->updateOrCreate(
+            [
+                'member_id' => $member->id,
+                'attendance_date' => $validated['attendance_date'],
+            ],
+            [
+                'status' => $validated['status'],
+                'check_in_at' => $checkInAt,
+                'source' => 'manual',
+                'recorded_by' => Auth::id(),
+                'notes' => $validated['notes'] ?? null,
+            ]
+        );
+
+        return back()->with('success', 'Member attendance updated.');
     }
 }

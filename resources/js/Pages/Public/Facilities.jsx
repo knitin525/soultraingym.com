@@ -46,7 +46,7 @@ export default function Facilities({ content, programs = [], navItems = [], seo 
                                                 alt={prog.name}
                                                 className="w-full h-full object-cover"
                                             />
-                                            <span className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-[#0f172a]/90 text-amber-400 flex items-center justify-center shadow">
+                                            <span className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-[#0f172a]/90 text-blue-300 flex items-center justify-center shadow">
                                                 <Icon className="w-4 h-4" />
                                             </span>
                                             <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-white/90 text-slate-900 text-xs font-extrabold">

@@ -43,14 +43,14 @@ class SoulTrainSeeder extends Seeder
         ];
 
         SiteSetting::setMany([
-            // Branding & Appearance (original blue logo, deep navy headings, amber action buttons)
+            // Branding & Appearance (original blue logo & buttons, deep navy headings, minimal red accent)
             'gym_name' => 'The Soul Train Gym & Spa',
             'tagline' => 'Train under the open sky in Panchkula',
             'logo_path' => '/media/soul-train-logo.png',
             'favicon_path' => '/media/soul-train-favicon.png',
-            'primary_color' => '#f59e0b',
+            'primary_color' => '#1d4ed8',
             'secondary_color' => '#0f172a',
-            'accent_color' => '#1e3a8a',
+            'accent_color' => '#dc2626',
             'bg_color' => '#f8fafc',
             'heading_color' => '#0f172a',
             'text_color' => '#334155',

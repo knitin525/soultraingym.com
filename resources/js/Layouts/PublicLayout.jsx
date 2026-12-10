@@ -28,12 +28,12 @@ export default function PublicLayout({
     const currentPath = (page.url || '/').split('?')[0];
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    const primaryColor = site?.primary_color || '#f59e0b';
+    const primaryColor = site?.primary_color || '#1d4ed8';
     const themeVars = {
         '--gym-primary': primaryColor,
         '--gym-btn-text': getContrastButtonText(primaryColor),
         '--gym-secondary': site?.secondary_color || '#0f172a',
-        '--gym-accent': site?.accent_color || '#1e3a8a',
+        '--gym-accent': site?.accent_color || '#dc2626',
         '--gym-bg': site?.theme_mode === 'dark' ? '#0f172a' : (site?.bg_color || '#f8fafc'),
         '--gym-surface': site?.theme_mode === 'dark' ? '#1e293b' : '#ffffff',
         '--gym-heading': site?.theme_mode === 'dark' ? '#f8fafc' : (site?.heading_color || '#0f172a'),

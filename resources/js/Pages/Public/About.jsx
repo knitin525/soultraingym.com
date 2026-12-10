@@ -5,9 +5,9 @@ import AboutShowcase from '../../Components/AboutShowcase';
 export default function About({ content, aboutHighlights = [], programs = [], plans = [], navItems = [], seo = {} }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-amber-500">
+            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-blue-700">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
-                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400">About Us</span>
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-400">About Us</span>
                     <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">{content.about_heading || 'A closer look at Soul Train'}</h1>
                     <p className="text-base sm:text-lg text-slate-300 mt-3 max-w-2xl">
                         {content.hero_brand_label || 'The Soul Train Gym & Spa'} — {content.contact_location || 'Sector 20, Panchkula'}

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-    --gym-primary: #f59e0b;
-    --gym-btn-text: #0f172a;
+    --gym-primary: #1d4ed8;
+    --gym-btn-text: #ffffff;
     --gym-secondary: #0f172a;
-    --gym-accent: #1e3a8a;
+    --gym-accent: #dc2626;
     --gym-bg: #f8fafc;
     --gym-surface: #ffffff;
     --gym-surface-alt: #f1f5f9;

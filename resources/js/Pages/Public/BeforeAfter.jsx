@@ -21,9 +21,9 @@ export default function BeforeAfter({
 }) {
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-amber-500">
+            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-blue-700">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-4">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         Verified Member Stories
                     </span>
@@ -40,7 +40,7 @@ export default function BeforeAfter({
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
                     {stories.length === 0 ? (
                         <div className="max-w-2xl mx-auto rounded-2xl bg-white border border-slate-200 p-8 sm:p-10 text-center space-y-4 shadow-sm">
-                            <Award className="w-10 h-10 text-amber-500 mx-auto" />
+                            <Award className="w-10 h-10 text-blue-700 mx-auto" />
                             <h2 className="gym-heading text-2xl font-extrabold">
                                 Real stories are published only with consent
                             </h2>
@@ -79,8 +79,8 @@ export default function BeforeAfter({
 
                                             <div className="flex flex-wrap items-center justify-between gap-2">
                                                 {story.milestone && (
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-slate-900 text-xs font-bold">
-                                                        <Award className="w-3.5 h-3.5 text-amber-600" />
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-xs font-bold">
+                                                        <Award className="w-3.5 h-3.5 text-blue-700" />
                                                         {story.milestone}
                                                     </span>
                                                 )}

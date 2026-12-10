@@ -459,4 +459,66 @@ class SoulTrainWorkflowsTest extends TestCase
                 ->where('content.nutrition_heading', 'Updated Nutrition Guide')
             );
     }
+
+    public function test_member_attendance_calendar_and_punch_machine_sync(): void
+    {
+        $admin = $this->createAdmin();
+
+        $user = User::query()->create([
+            'name' => 'Attendance Member',
+            'email' => 'att@soultrain.test',
+            'phone' => '9811122233',
+            'role' => 'member',
+            'is_active' => true,
+            'password' => Hash::make('MemberPass123!'),
+        ]);
+
+        $member = Member::query()->create([
+            'user_id' => $user->id,
+            'member_code' => 'STG-0050',
+            'biometric_code' => 'BIO-50',
+            'full_name' => 'Attendance Member',
+            'phone' => '9811122233',
+            'status' => 'active',
+            'joined_at' => '2026-12-01',
+        ]);
+
+        // Admin marks one day present manually
+        $this->actingAs($admin)
+            ->post("/admin/members/{$member->id}/attendance", [
+                'attendance_date' => '2026-12-02',
+                'status' => 'present',
+                'check_in_time' => '06:30',
+            ])
+            ->assertSessionHasNoErrors();
+
+        // Punch machine endpoint enforces token authentication
+        config(['services.punch_machine.secret' => 'test-secret-123']);
+
+        $this->postJson('/api/punch-machine/sync', [
+            'biometric_code' => 'BIO-50',
+            'punched_at' => '2026-12-03 07:15:00',
+        ])->assertUnauthorized();
+
+        $this->withHeader('X-Punch-Token', 'test-secret-123')
+            ->postJson('/api/punch-machine/sync', [
+                'biometric_code' => 'BIO-50',
+                'device_id' => 'GATE-01',
+                'punched_at' => '2026-12-03 07:15:00',
+            ])
+            ->assertOk()
+            ->assertJson(['processed' => 1, 'unmatched' => []]);
+
+        // Member portal displays monthly attendance summary and punch data
+        $this->actingAs($user)
+            ->get('/member?month=2026-12')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Member/Portal')
+                ->where('attendanceCalendar.month', '2026-12')
+                ->where('attendanceCalendar.summary.presentDays', 2)
+                ->where('attendanceCalendar.punchMachine.biometricCode', 'BIO-50')
+                ->where('attendanceCalendar.punchMachine.hasMachineLogs', true)
+            );
+    }
 }

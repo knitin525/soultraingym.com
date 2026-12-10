@@ -24,18 +24,18 @@ export default function Goal({
 
     return (
         <PublicLayout content={content} navItems={navItems} programs={programs} seo={seo}>
-            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-amber-500">
+            <section className="bg-[#0f172a] text-white py-12 md:py-16 border-b-4 border-blue-700">
                 <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-5">
                     <Link
                         href="/#goal-selector"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-300 hover:text-blue-200"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to All Goals
                     </Link>
 
                     <div className="max-w-3xl space-y-4">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
                             <Compass className="w-3.5 h-3.5" />
                             Your Training Goal
                         </span>
@@ -82,7 +82,7 @@ export default function Goal({
                                         key={idx}
                                         className="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-sm sm:text-base text-slate-700 leading-relaxed"
                                     >
-                                        <Sparkles className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                                        <Sparkles className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
                                         <span>{item}</span>
                                     </li>
                                 ))}
@@ -112,7 +112,7 @@ export default function Goal({
                     <div className="lg:col-span-5 space-y-6">
                         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
                             <div className="flex items-center gap-2 text-blue-900">
-                                <HelpCircle className="w-5 h-5 text-amber-500" />
+                                <HelpCircle className="w-5 h-5 text-blue-700" />
                                 <span className="text-xs font-bold uppercase tracking-wider">First Visit Checklist</span>
                             </div>
                             <h2 className="gym-heading text-xl sm:text-2xl font-extrabold">
@@ -135,7 +135,7 @@ export default function Goal({
 
                         {goal.show_nutrition_link && (
                             <div className="rounded-2xl bg-[#0f172a] text-white p-6 sm:p-7 space-y-3 shadow-md">
-                                <div className="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                                <div className="inline-flex items-center gap-2 text-blue-300 text-xs font-bold uppercase tracking-wider">
                                     <Apple className="w-4 h-4" />
                                     Everyday Nutrition
                                 </div>
@@ -155,7 +155,7 @@ export default function Goal({
                             </div>
                         )}
 
-                        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 space-y-3">
+                        <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-6 space-y-3">
                             <h3 className="gym-heading text-lg font-extrabold">Ready to talk with the team?</h3>
                             <p className="text-sm text-slate-700">
                                 Your selected goal ({goal.title}) is carried right into the enquiry form so our coaches know what fits your week.
@@ -181,13 +181,13 @@ export default function Goal({
                                 <Link
                                     key={other.slug}
                                     href={`/goals/${other.slug}`}
-                                    className="rounded-xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-white p-4 transition-colors flex items-center justify-between gap-3"
+                                    className="rounded-xl border border-slate-200 bg-slate-50/70 hover:border-blue-600 hover:bg-white p-4 transition-colors flex items-center justify-between gap-3"
                                 >
                                     <div>
                                         <div className="font-bold text-slate-900 text-sm">{other.title}</div>
                                         <div className="text-xs text-slate-600 mt-0.5 line-clamp-2">{other.card_summary}</div>
                                     </div>
-                                    <ArrowRight className="w-4 h-4 text-amber-600 shrink-0" />
+                                    <ArrowRight className="w-4 h-4 text-blue-700 shrink-0" />
                                 </Link>
                             ))}
                         </div>

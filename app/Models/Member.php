@@ -12,6 +12,7 @@ class Member extends Model
     protected $fillable = [
         'user_id',
         'member_code',
+        'biometric_code',
         'full_name',
         'phone',
         'email',
@@ -50,6 +51,11 @@ class Member extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class)->orderByDesc('payment_date')->orderByDesc('id');
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(MemberAttendance::class)->orderByDesc('attendance_date')->orderByDesc('id');
     }
 
     public static function generateNextCode(): string
