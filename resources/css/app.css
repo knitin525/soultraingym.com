@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+    --gym-primary: #dc2626;
+    --gym-secondary: #0f172a;
+    --gym-accent: #f59e0b;
+    --gym-bg: #f8fafc;
+    --gym-surface: #ffffff;
+    --gym-surface-alt: #f1f5f9;
+    --gym-border: rgba(148, 163, 184, 0.28);
+    --gym-heading: #0f172a;
+    --gym-text: #334155;
+    --gym-muted: #64748b;
+    --gym-btn-radius: 10px;
+    --gym-font-heading: 'Montserrat', sans-serif;
+    --gym-font-body: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--gym-font-body);
+    background-color: var(--gym-bg);
+    color: var(--gym-text);
+    overflow-x: hidden;
+}
+
+.gym-heading {
+    font-family: var(--gym-font-heading);
+    color: var(--gym-heading);
+}
+
+.btn-gym-primary {
+    background-color: var(--gym-primary);
+    color: #ffffff;
+    border-radius: var(--gym-btn-radius);
+    font-weight: 600;
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--gym-primary) 60%, transparent);
+}
+
+.btn-gym-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.btn-gym-outline {
+    border: 1.5px solid var(--gym-primary);
+    color: var(--gym-primary);
+    background: transparent;
+    border-radius: var(--gym-btn-radius);
+    font-weight: 600;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-gym-outline:hover {
+    background-color: var(--gym-primary);
+    color: #ffffff;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}
